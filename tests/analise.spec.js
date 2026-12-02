@@ -5,12 +5,12 @@ import { test, expect } from '@playwright/test';
 // docs/specs/design/pagina-analise-operacao.md. O rótulo do
 // CTA e o destino são afirmados literalmente: são o que liga a página à aplicação.
 const CTA = 'Quero a análise da minha operação';
-const H1 = 'O plano para aumentar o faturamento da sua empresa nos próximos 30 dias, com a equipe que você já tem.';
-const SUB = 'Se a sua operação cresceu, os custos subiram e o lucro não acompanhou na mesma proporção, você está pagando caro por horas da equipe que não viram faturamento: retrabalho, falhas na execução e um time totalmente dependente de você para resolver problemas básicos.';
-const DESC = 'Em 45 minutos, mapeamos o que reduz o faturamento da sua empresa e você sai com um plano de ação de 30 dias para faturar mais com a equipe que já tem.';
+const H1 = 'Seu time cresceu, os custos subiram e o lucro não acompanhou.';
+const SUB = 'Em 45 minutos, descubra onde a sua empresa está perdendo dinheiro com um time que depende de você para tudo.';
+const DESC = 'Em 45 minutos, descubra onde a sua empresa está perdendo dinheiro com um time que depende de você para tudo.';
 
 const H2 = [
-    'Em 45 minutos, mapeamos os pontos da sua operação e da sua equipe que hoje reduzem o seu faturamento, e o que resolver primeiro.',
+    'Em 45 minutos, eu olho com você como o trabalho anda na sua empresa e onde ele trava: o que só sai se passar por você, o que cada pessoa faz de um jeito e o que o time não decide sem te chamar.',
     'Veja se isto acontece na sua empresa',
     'Por que contratar mais gente não aumenta o faturamento na mesma proporção',
     'O que você leva dos 45 minutos',
@@ -19,17 +19,17 @@ const H2 = [
     'Para quem é esta análise',
     'Quero a análise da minha operação',
     'Perguntas frequentes',
-    'Em 45 minutos, veja o que reduz o seu faturamento hoje e o que resolver primeiro.',
+    'Em 45 minutos, veja onde a sua empresa perde dinheiro hoje e o que resolver primeiro.',
 ];
 
 const SINAIS = [
-    'A entrega chega e você precisa conferir antes de mandar para o cliente.',
-    'A entrega volta, e o time refaz um trabalho que já estava pago.',
-    'Você encontra o mesmo erro que já tinha corrigido no mês passado.',
+    'A entrega fica pronta, mas só vai para o cliente depois que você confere.',
+    'O time te chama no WhatsApp para decidir o que poderia resolver sozinho.',
+    'Você explica a mesma coisa pela décima vez, para a mesma pessoa.',
     'Você contratou mais gente, a folha subiu, e o seu trabalho subiu junto.',
     'Você paga uma ferramenta, e os pedidos continuam chegando pelo WhatsApp.',
     'Quem entra demora meses para trabalhar sozinho, e quem treina é você.',
-    'Quando você passa um dia fora, a equipe não consegue decidir e o trabalho para.',
+    'Quando você passa um dia fora, o trabalho para esperando você voltar.',
     'Você adia um cliente novo porque não sabe quem vai conseguir entregar.',
 ];
 
@@ -70,7 +70,7 @@ test.describe('analise', () => {
         await expect(page).toHaveTitle('Análise de Operação e Equipe | Boutique Empresarial');
         await expect(page.locator('header')).toBeVisible();
         expect(await texto(page, 'h1')).toBe(H1);
-        await expect(page.locator('h1 em')).toHaveText('com a equipe que você já tem.');
+        await expect(page.locator('h1 em')).toHaveText('o lucro não acompanhou.');
     });
 
     test('a fonte não mudou: Playfair nos títulos e Inter no corpo', async ({ page }) => {
@@ -130,10 +130,10 @@ test.describe('analise', () => {
     test('o ciclo do ponto cego e os quatro itens da análise', async ({ page }) => {
         await page.goto('/analise');
         expect(await page.locator('.ciclo li').allTextContents()).toEqual([
-            'Entra alguém novo', 'Cada um faz do seu jeito', 'O erro volta como retrabalho', 'A correção sobe para você',
+            'Entra alguém novo', 'Aprende perguntando para você', 'Cada um faz do seu jeito', 'A entrega volta para você conferir',
         ]);
         expect(await page.locator('.achado h3').allTextContents()).toEqual([
-            'Quanto do trabalho pago vira retrabalho',
+            'O que hoje só anda se passar por você',
             'O que fazer antes de contratar',
             'Por que o time não segue o processo',
             'O plano de 30 dias',
@@ -144,10 +144,10 @@ test.describe('analise', () => {
         await page.goto('/analise');
         await expect(page.locator('.caminho:not(.dark) li')).toHaveCount(3);
         expect(await page.locator('.caminho.dark li').allTextContents()).toEqual([
-            'Menos retrabalho, e as horas do time vão para atender mais clientes.',
-            'Quem entra aprende o padrão e passa a produzir mais rápido.',
-            'A equipe resolve o dia a dia, e você consegue passar uns dias fora.',
-            'Sobra tempo para vender e para pensar no crescimento da empresa.',
+            'Você acompanha o time pelos números da operação e para de conferir entrega por entrega.',
+            'Quem entra aprende pelo processo escrito e produz mais rápido.',
+            'Você passa uns dias fora sem levar a empresa no celular.',
+            'As horas que você paga ao time viram mais clientes atendidos, e sobra tempo para pensar o crescimento.',
         ]);
     });
 
@@ -205,23 +205,23 @@ test.describe('analise', () => {
         expect(await page.locator('.dados dt').allTextContents()).toEqual(['minutos', 'com a Talita Issei', 'para empresas aprovadas']);
         const corpo = await texto(page, 'main');
         for (const t of [
-            'Você sai com um plano de ação de 30 dias e as prioridades exatas da sua próxima semana.',
-            'Toque nas frases ao lado. Cada uma é um sinal de que parte do que você paga ao time não está virando faturamento.',
-            'Cada pessoa nova aumenta a folha no primeiro dia. Sem um padrão claro de execução, ela também aumenta o tempo que você passa treinando, conferindo e corrigindo.',
+            'Você sai com um plano de ação de 30 dias e as prioridades da sua próxima semana.',
+            'Toque nas frases ao lado. Cada frase marcada é um lugar onde você paga o time e ainda faz parte do trabalho junto.',
+            'Cada pessoa nova aumenta a folha no primeiro dia. Só que o jeito certo de fazer o trabalho continua na sua cabeça. Então ela aprende perguntando para você, e cada entrega dela também passa pela sua mão.',
             'E o ciclo recomeça na próxima contratação.',
-            'Quando a empresa tem um método claro de execução, a equipe para de depender de você para resolver o básico e as horas pagas passam a virar faturamento.',
-            'É isso que mapeamos na sua Análise de Operação e Equipe.',
-            'Onde a sua empresa paga duas vezes pela mesma entrega: uma para o time fazer e outra para refazer.',
-            'Se a próxima contratação vai aumentar o faturamento ou só a folha, e o que resolver antes de contratar.',
-            'O plano de 30 dias com os pontos que mais reduzem o seu faturamento, e o que fazer primeiro na próxima semana.',
-            'Para atender mais clientes, você precisa contratar mais.',
-            'Se você tem 3 ou mais pessoas na equipe e quer faturar mais sem contratar no mesmo ritmo.',
+            'Quando o jeito certo está escrito e o time sabe o que pode decidir sozinho, cada pessoa contratada passa a produzir, e você deixa de ser o ponto por onde tudo passa.',
+            'É isso que eu mapeio com você na Análise de Operação e Equipe.',
+            'As aprovações, conferências e decisões que seguram a entrega e ocupam a sua semana.',
+            'Se a próxima contratação vai aumentar o que a empresa entrega ou só a folha, e o que precisa estar definido antes de alguém entrar.',
+            'Os pontos que mais pesam na sua operação, em ordem, e o que fazer primeiro na próxima semana.',
+            'Para atender mais clientes, você contrata mais, e o lucro fica no mesmo lugar.',
+            'Se você tem 3 ou mais pessoas na equipe, sente que tudo passa pela sua mão e quer crescer sem contratar no mesmo ritmo.',
             'São 6 perguntas e leva 2 minutos.',
             'A análise acontece por vídeo, em 45 minutos.',
-            'Na Análise de Operação e Equipe, em 45 minutos, mapeamos os pontos da sua operação e da sua equipe que hoje reduzem o seu faturamento. Você sai com um plano de ação de 30 dias.',
+            'Na Análise de Operação e Equipe, em 45 minutos, eu olho com você onde a operação e o time travam a sua empresa hoje. Você sai com um plano de ação de 30 dias.',
             'Não, para empresas aprovadas. A análise é feita por mim, individualmente, por isso passa por aplicação.',
             'Não. Eu faço as perguntas e você responde com o que sabe da sua semana.',
-            'Pela entrega que mais gera retrabalho ou que mais passa pela sua mão.',
+            'Pela entrega que mais passa pela sua mão.',
         ]) expect(corpo).toContain(t);
         await expect(page.locator('#f-desafio')).toHaveAttribute('placeholder', 'Ex.: muito retrabalho, tudo passa por mim, quem entra demora para aprender.');
         for (const antigo of ['Isso acontece com times bons', 'uma ferramenta nova, a IA', 'deixe aberta a ferramenta', 'Quanto custa?']) expect(corpo).not.toContain(antigo);
