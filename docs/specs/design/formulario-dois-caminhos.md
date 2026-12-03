@@ -143,7 +143,7 @@ O gerente passa a ter 8 etapas contando a posição: posição → nome → e-ma
 
 - **D10 (Issei, 2026-12-03):** resposta aberta com mudança no CRM, não `Outro` + texto.
 - **D11 (CRM):** o texto vai nas chaves `maior_desafio_gerente_outro` e `objetivo_12m_outro`; `maior_desafio_gerente`, `objetivo_12m` e `pessoas_lideradas` vão vazias. Nenhuma chave nova no payload.
-- Campo de texto (`textarea`) obrigatório, mesmo padrão das etapas de texto (`h2` + campo + `.err`), com botão "Continuar". Mensagem de erro do desafio reaproveita a de `/analise`: "Conte o seu maior desafio com o time."; a do objetivo é "Conte o que você quer conquistar." (texto novo, aguarda ok do Issei).
+- Campo de texto (`textarea`) obrigatório, mesmo padrão das etapas de texto (`h2` + campo + `.err`), com botão "Próximo". Mensagem de erro do desafio reaproveita a de `/analise`: "Conte o seu maior desafio com o time."; a do objetivo é "Conte o que você quer conquistar." (texto novo, aguarda ok do Issei).
 - **Devolutivas:** sai a de pessoas lideradas; a do vínculo passa a aparecer na etapa do desafio; depois do desafio aparece sempre a devolutiva já aprovada de `Outro` ("Os pontos mais frágeis do time").
 - **Obrigada (fechamento do gerente):** sem faixa de pessoas e sem opção de desafio, todo gerente recebe o fechamento de `Outro` sem o token `[Pessoas]`: "[Nome], liderar um time traz questões bem específicas. Na sessão vamos olhar como você conduz o time hoje e por onde começar a mudar." (ajuste mínimo do texto aprovado, aguarda ok do Issei/Talita). A frase final por objetivo sai (era só para as opções; `Outro` já ficava sem frase).
 - **Eventos:** GA4 `form_answer` dessas etapas sai sem `answer` (texto livre nunca vai ao GA4); Meta/CAPI inalterada (D6), o texto não vai.

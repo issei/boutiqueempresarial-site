@@ -1373,7 +1373,7 @@
                 Array.prototype.forEach.call(dots, function (d, i) { d.classList.toggle("act", i === current); });
                 prgTxt.hidden = current !== 0;
                 btnPrev.classList.toggle("h", current === 0);
-                btnNext.innerText = current === TOTAL - 1 ? "Enviar aplicação" : (here.querySelector("textarea") ? "Continuar" : "Próximo");
+                btnNext.innerText = current === TOTAL - 1 ? "Enviar aplicação" : "Próximo";
                 renderAnalysis();
                 renderAck();
                 renderTransicao();

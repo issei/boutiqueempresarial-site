@@ -371,7 +371,7 @@ test('critérios 3 e 6: caminho do gerente, ordem da Talita, 8 etapas e payload'
   await expect(page.locator('#q-maior_desafio_gerente_outro')).toBeVisible({ timeout: 2000 });
   await expect(page.locator('#q-maior_desafio_gerente_outro')).toHaveText('Qual é o maior desafio com o seu time hoje?');
   await expect(page.locator('textarea#maior_desafio_gerente_outro')).toBeVisible();
-  await expect(next).toHaveText('Continuar');
+  await expect(next).toHaveText('Próximo');
   await next.click();
   await expect(page.locator('#err-maior_desafio_gerente_outro')).toHaveText('Conte o seu maior desafio com o time.');
   await expect(page.locator('#q-maior_desafio_gerente_outro')).toBeVisible();

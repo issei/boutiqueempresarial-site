@@ -170,13 +170,13 @@ Cada caminho tem uma lista explícita de etapas (`SEQ` em `src/formulario.html`)
 | 3 | `nome_completo` | `email` |
 | 4 | `whatsapp` | `whatsapp` |
 | 5 | `email` | `vinculo` |
-| 6 | `modelo_negocio` (+`_outro`) | `pessoas_lideradas` |
-| 7 | `tamanho_equipe` | `maior_desafio_gerente` (+`_outro`) |
-| 8 | `faturamento_mensal` | `objetivo_12m` (+`_outro`) |
+| 6 | `modelo_negocio` (+`_outro`) | `maior_desafio_gerente_outro` (texto livre, Emenda 2) |
+| 7 | `tamanho_equipe` | `objetivo_12m_outro` (texto livre, Emenda 2) |
+| 8 | `faturamento_mensal` | `faturamento_gerente` (Emenda 1) |
 
 *   Cada etapa carrega `data-id` e `data-path` (`empresario`, `gerente` ou os dois).
 *   Voltar à posição e trocar de opção limpa as respostas das etapas do outro caminho; o contato (compartilhado) fica.
-*   Campos "Outro" só aparecem, e só vão no payload, com "Outro" marcado.
+*   Campos "Outro" só aparecem, e só vão no payload, com "Outro" marcado. O desafio e o objetivo do gerente são resposta aberta obrigatória (Emenda 2), não "Outro".
 *   A pré-captura (`sendPartial()`) dispara quando nome + WhatsApp + e-mail validam, nos dois caminhos, e leva `posicao` (G1).
 *   As tools do WebMCP só enxergam as etapas do caminho ativo.
 *   Textos do topo, do aviso acima do botão e do rodapé (sem caixa de consentimento, "Ao responder"): literais em `design/formulario-dois-caminhos.md`.
@@ -190,14 +190,13 @@ O bloco de análise (§2.1) aparece na etapa **seguinte** à pergunta que o alim
 | `nome_completo` (empresário) | `maior_problema_gestao` | O que eu vou analisar no seu caso |
 | `tamanho_equipe` (empresário) | `modelo_negocio` | Como isso muda a análise |
 | `faturamento_mensal` (empresário) | `tamanho_equipe` | A prioridade no seu tamanho de operação |
-| `pessoas_lideradas` (gerente) | `vinculo` | Como isso muda a análise |
-| `maior_desafio_gerente` (gerente) | `pessoas_lideradas` | A prioridade no tamanho do seu time |
-| `objetivo_12m` (gerente) | `maior_desafio_gerente` | O que eu vou analisar no seu caso |
+| `maior_desafio_gerente_outro` (gerente) | `vinculo` | Como isso muda a análise |
+| `objetivo_12m_outro` (gerente) | sempre o bloco de `Outro` do desafio (Emenda 2: o desafio é texto livre) | O que eu vou analisar no seu caso |
 
 ### 8.3 Conclusão e `be_perfil`
 
-*   `be_perfil` passa a levar o caminho. Empresário: `{ caminho: "empresario", eixo, segmento, nome, time, faturamento }`. Gerente: `{ caminho: "gerente", nome, pessoas, desafio, objetivo }` — nunca contato nem texto livre.
-*   Fechamento do gerente (`obrigada.html`): um parágrafo por `maior_desafio_gerente` (5), com os tokens `[Nome]` e `[Pessoas]` (`um time de 3 a 5 pessoas`, `… de 6 a 10 …`, `… de 11 a 20 …`, `… de mais de 20 …`), mais uma frase final por `objetivo_12m` (`Outro` fica sem frase). Mesma degradação de §6.3: perfil incompleto ou corrompido cai no agradecimento genérico.
+*   `be_perfil` passa a levar o caminho. Empresário: `{ caminho: "empresario", eixo, segmento, nome, time, faturamento }`. Gerente: `{ caminho: "gerente", nome }` (Emenda 2) — nunca contato nem texto livre.
+*   Fechamento do gerente (`obrigada.html`, Emenda 2): parágrafo único com o token `[Nome]`: "[Nome], liderar um time traz questões bem específicas. Na sessão vamos olhar como você conduz o time hoje e por onde começar a mudar." Sem `[Pessoas]` e sem frase por objetivo; sem nome, abre sem vocativo.
 *   O fechamento fica **acima** da nota "em análise": o CRM devolve `em_analise` para todo gerente (D7), então a obrigada não mostra seletor de datas.
 *   As faixas novas do empresário entram em `[Tamanho do Time]`: `um time de menos de 3 pessoas` e `um time de 3 a 4 pessoas`.
 
