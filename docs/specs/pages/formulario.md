@@ -65,14 +65,13 @@ A 1ª pergunta passou a ser `posicao`, que decide o caminho. As chaves abaixo s�
 | :--- | :--- | :--- | :--- |
 | Qual é a sua posição na empresa? | `posicao` | `Sou dono ou sócio` (empresário) · `Lidero um time na empresa (gerente, coordenador, supervisor)` (gerente) | os dois; sempre vai no payload, também na pré-captura (G1) |
 | Qual é o seu vínculo com a empresa? | `vinculo` | `CLT` · `PJ` | gerente |
-| Quantas pessoas respondem diretamente a você? | `pessoas_lideradas` | `3 a 5` · `6 a 10` · `11 a 20` · `Mais de 20` | gerente |
-| Qual é o maior desafio com o seu time hoje? | `maior_desafio_gerente` (+ `maior_desafio_gerente_outro`) | quatro opções + `Outro` (valores literais em `design/formulario-dois-caminhos.md`) | gerente |
-| O que você quer conquistar nos próximos 12 meses? | `objetivo_12m` (+ `objetivo_12m_outro`) | quatro opções + `Outro` | gerente |
+| Qual é o maior desafio com o seu time hoje? | `maior_desafio_gerente_outro` | texto livre, obrigatório (Emenda 2) | gerente |
+| O que você quer conquistar nos próximos 6 meses? | `objetivo_12m_outro` | texto livre, obrigatório (Emenda 2) | gerente |
 
 *   **`tamanho_equipe` (D1)**: as faixas do empresário passam a ser `Menos de 3 colaboradores` · `3 a 4 colaboradores` · `5 a 15 colaboradores` · `Mais de 15 colaboradores` (saem `Apenas eu` e `2 a 4 colaboradores`; os leads antigos mantêm o valor que gravaram).
 *   **Payload do empresário**: o de hoje mais `posicao`, sem nenhuma chave do gerente.
 *   **Payload do gerente**: `posicao` e as chaves do gerente; `modelo_negocio`, `modelo_negocio_outro`, `tamanho_equipe`, `faturamento_mensal`, `maior_problema_gestao` e `maior_problema_gestao_outro` vão vazios.
-*   **"Outro" do gerente**: `maior_desafio_gerente_outro` e `objetivo_12m_outro` só entram no payload com "Outro" marcado (a chave é omitida nos demais casos).
+*   **Perguntas abertas do gerente (Emenda 2, 2026-12-03)**: o desafio e o objetivo vão em texto livre nas chaves `maior_desafio_gerente_outro` e `objetivo_12m_outro`, sempre preenchidas; `pessoas_lideradas`, `maior_desafio_gerente` e `objetivo_12m` saíram do formulário e não vão no payload (o CRM grava nulo, Spec 030 §12). O texto não vai ao GA4 nem à Meta.
 *   **Ordem do contato (D4)**: empresário `nome_completo` → `whatsapp` → `email`; gerente `nome_completo` → `email` → `whatsapp`. As chaves não mudam.
 *   **CAPI (D6)**: `custom_data` ganha `lead_caminho` (`empresario` | `gerente` | vazio); vínculo, objetivo, desafio e pessoas lideradas não vão à Meta.
 

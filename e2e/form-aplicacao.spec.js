@@ -312,6 +312,19 @@ async function capturarPosts(page) {
 }
 
 // Contato do gerente: nome → e-mail → WhatsApp (D4).
+// Emenda 2: vínculo, desafio e objetivo em texto livre; termina na etapa do faturamento.
+async function respostasDoGerente(page, vinculo = 'CLT', desafio = 'Cobrança entre áreas', objetivo = 'Organizar a rotina do time') {
+  const next = page.locator('#next');
+  await escolher(page, 'vinculo', vinculo);
+  await expect(page.locator('#q-maior_desafio_gerente_outro')).toBeVisible({ timeout: 2000 });
+  await page.fill('#maior_desafio_gerente_outro', desafio);
+  await next.click();
+  await expect(page.locator('#q-objetivo_12m_outro')).toBeVisible();
+  await page.fill('#objetivo_12m_outro', objetivo);
+  await next.click();
+  await expect(page.locator('#q-faturamento_gerente')).toBeVisible({ timeout: 2000 });
+}
+
 async function contatoDoGerente(page) {
   const next = page.locator('#next');
   await expect(page.locator('#q-nome_completo')).toBeVisible({ timeout: 2000 });
@@ -335,7 +348,7 @@ test('critério 1: sem resposta na posição o formulário não avança', async 
   await expect(page.locator('.step.a')).toHaveCount(1);
 });
 
-test('critérios 3 e 6: caminho do gerente, ordem da Talita, 9 etapas e payload', async ({ page }) => {
+test('critérios 3 e 6: caminho do gerente, ordem da Talita, 8 etapas e payload', async ({ page }) => {
   const posts = await capturarPosts(page);
   await page.goto(URL);
   const next = page.locator('#next');
@@ -343,7 +356,7 @@ test('critérios 3 e 6: caminho do gerente, ordem da Talita, 9 etapas e payload'
 
   await escolher(page, 'posicao', GERENTE);
   await expect(page.locator('.step.a .transicao')).toHaveText('Agora me conta um pouco sobre o time que você lidera.');
-  await expect(page.locator('#dots .dot')).toHaveCount(9); // Emenda 1: 9 etapas no gerente
+  await expect(page.locator('#dots .dot')).toHaveCount(8); // Emenda 2: 8 etapas no gerente
   await contatoDoGerente(page);
 
   // A pré-captura sai quando nome + e-mail + WhatsApp validam, uma vez só, com a posição.
@@ -353,33 +366,37 @@ test('critérios 3 e 6: caminho do gerente, ordem da Talita, 9 etapas e payload'
   expect(posts[0].posicao).toBe(GERENTE);
   expect(posts[0].vinculo).toBeUndefined();
 
+  // Emenda 2: pessoas lideradas saiu; desafio e objetivo são texto livre obrigatório.
   await escolher(page, 'vinculo', 'CLT');
-  await expect(page.locator('#q-pessoas_lideradas')).toBeVisible({ timeout: 2000 });
-  await escolher(page, 'pessoas_lideradas', '6 a 10');
-  await expect(page.locator('#q-maior_desafio_gerente')).toBeVisible({ timeout: 2000 });
-  await escolher(page, 'maior_desafio_gerente', 'Outro');
-  await expect(page.locator('#maior_desafio_gerente_outro')).toBeVisible();
-  await expect(page.locator('#maior_desafio_gerente_outro')).toBeFocused();
+  await expect(page.locator('#q-maior_desafio_gerente_outro')).toBeVisible({ timeout: 2000 });
+  await expect(page.locator('#q-maior_desafio_gerente_outro')).toHaveText('Qual é o maior desafio com o seu time hoje?');
+  await expect(page.locator('textarea#maior_desafio_gerente_outro')).toBeVisible();
+  await expect(next).toHaveText('Continuar');
   await next.click();
-  await expect(page.locator('#err-maior_desafio_gerente')).toBeVisible();
+  await expect(page.locator('#err-maior_desafio_gerente_outro')).toHaveText('Conte o seu maior desafio com o time.');
+  await expect(page.locator('#q-maior_desafio_gerente_outro')).toBeVisible();
   await page.fill('#maior_desafio_gerente_outro', 'Cobrança entre áreas');
   await next.click();
-  await expect(page.locator('#q-objetivo_12m')).toBeVisible();
-  await escolher(page, 'objetivo_12m', 'Crescer de cargo');
+  await expect(page.locator('#q-objetivo_12m_outro')).toHaveText('O que você quer conquistar nos próximos 6 meses?');
+  await page.fill('#objetivo_12m_outro', '   ');
+  await next.click();
+  await expect(page.locator('#err-objetivo_12m_outro')).toHaveText('Conte o que você quer conquistar.');
+  await page.fill('#objetivo_12m_outro', 'Organizar a rotina do time');
+  await next.click();
   // Emenda 1: última etapa, faturamento médio mensal; não avança sem resposta.
   await expect(page.locator('#q-faturamento_gerente')).toBeVisible({ timeout: 2000 });
   await expect(page.locator('#q-faturamento_gerente')).toHaveText('Faturamento médio mensal');
   expect(await page.locator('input[name=faturamento_gerente]').evaluateAll(l => l.map(i => i.value))).toEqual(
     ['Até R$ 3 mil', 'R$ 3 a 5 mil', 'R$ 5 a 8 mil', 'R$ 8 a 12 mil', 'R$ 12 a 20 mil', 'Acima de R$ 20 mil']);
-  expect(await page.locator('#dots .dot').evaluateAll(d => d.findIndex(x => x.classList.contains('act')))).toBe(8); // 9ª de 9
+  expect(await page.locator('#dots .dot').evaluateAll(d => d.findIndex(x => x.classList.contains('act')))).toBe(7); // 8ª de 8
   await expect(next).toHaveText('Enviar aplicação');
   await next.click();
   await expect(page.locator('#err-faturamento_gerente')).toBeVisible();
   expect(posts.length).toBe(1);
   await escolher(page, 'faturamento_gerente', 'R$ 8 a 12 mil');
-  // D9: a faixa não vai a nenhum evento do GA4 nem do Pixel.
+  // D9: a faixa não vai a nenhum evento do GA4 nem do Pixel; Emenda 2: nem o texto livre.
   const eventos = await page.evaluate(() => JSON.stringify([(window.dataLayer || []).map(a => Array.from(a)), ((window.fbq && window.fbq.queue) || []).map(a => Array.from(a))]));
-  expect(eventos).not.toContain('R$ 8 a 12 mil');
+  for (const t of ['R$ 8 a 12 mil', 'Cobrança entre áreas', 'Organizar a rotina']) expect(eventos).not.toContain(t);
   await next.click();
   await page.waitForURL(/obrigada\.html/, { timeout: 8000 });
 
@@ -388,47 +405,29 @@ test('critérios 3 e 6: caminho do gerente, ordem da Talita, 9 etapas e payload'
   expect(d.parcial).toBeUndefined();
   expect(d.event_id).toBe(posts[0].event_id);
   expect(d).toMatchObject({
-    posicao: GERENTE, vinculo: 'CLT', pessoas_lideradas: '6 a 10',
-    maior_desafio_gerente: 'Outro', maior_desafio_gerente_outro: 'Cobrança entre áreas',
-    objetivo_12m: 'Crescer de cargo', faturamento_gerente: 'R$ 8 a 12 mil',
+    posicao: GERENTE, vinculo: 'CLT',
+    maior_desafio_gerente_outro: 'Cobrança entre áreas', objetivo_12m_outro: 'Organizar a rotina do time',
+    faturamento_gerente: 'R$ 8 a 12 mil',
     nome_completo: 'Gil Gerente', email: 'gil@exemplo.com', whatsapp: '(11) 98888-7777', consentimento: true,
   });
   // Critério 3: sem modelo, tamanho, faturamento e maior problema (vazios, para o backend alinhar colunas).
   for (const k of ['modelo_negocio', 'tamanho_equipe', 'faturamento_mensal', 'maior_problema_gestao']) expect(d[k], k).toBe('');
-  // Critério 4: "Outro" não marcado em objetivo_12m → a chave nem vai.
-  expect(d.objetivo_12m_outro).toBeUndefined();
+  // Emenda 2: as chaves de lista do gerente não vão mais.
+  for (const k of ['pessoas_lideradas', 'maior_desafio_gerente', 'objetivo_12m']) expect(d[k], k).toBeUndefined();
 });
 
-test('critério 4: "Outro" do gerente só vai no payload com "Outro" marcado', async ({ page }) => {
-  const posts = await capturarPosts(page);
-  await page.goto(URL);
+test('Emenda 2: form_answer das respostas abertas sai só com a etapa, sem o texto', async ({ page }) => {
+  await page.goto('/formulario.html');
   await escolher(page, 'posicao', GERENTE);
   await contatoDoGerente(page);
-  await escolher(page, 'vinculo', 'PJ');
-  await expect(page.locator('#q-pessoas_lideradas')).toBeVisible({ timeout: 2000 });
-  await escolher(page, 'pessoas_lideradas', 'Mais de 20');
-  await expect(page.locator('#q-maior_desafio_gerente')).toBeVisible({ timeout: 2000 });
-
-  // Marca "Outro", digita, escolhe outra opção: o campo some e o texto não vai.
-  await escolher(page, 'maior_desafio_gerente', 'Outro');
-  await page.fill('#maior_desafio_gerente_outro', 'texto que será descartado');
-  await escolher(page, 'maior_desafio_gerente', 'Preciso cobrar pendências uma por uma');
-  await expect(page.locator('#q-objetivo_12m')).toBeVisible({ timeout: 2000 });
-  await escolher(page, 'objetivo_12m', 'Outro');
-  await expect(page.locator('#objetivo_12m_outro')).toBeVisible();
-  await page.fill('#objetivo_12m_outro', 'Abrir o meu negócio');
-  await page.locator('#next').click();
-  await expect(page.locator('#q-faturamento_gerente')).toBeVisible({ timeout: 2000 });
-  await escolher(page, 'faturamento_gerente', 'Até R$ 3 mil');
-  await page.locator('#next').click();
-  await page.waitForURL(/obrigada\.html/, { timeout: 8000 });
-
-  const d = posts.at(-1);
-  expect(d.maior_desafio_gerente).toBe('Preciso cobrar pendências uma por uma');
-  expect(d.maior_desafio_gerente_outro).toBeUndefined();
-  expect(d.objetivo_12m).toBe('Outro');
-  expect(d.objetivo_12m_outro).toBe('Abrir o meu negócio');
-  expect(JSON.stringify(d)).not.toContain('descartado');
+  await respostasDoGerente(page, 'PJ', 'segredo do desafio', 'segredo do objetivo');
+  const answers = await page.evaluate(() => (window.dataLayer || []).map(a => Array.from(a))
+    .filter(a => a[0] === 'event' && a[1] === 'form_answer').map(a => a[2]));
+  for (const k of ['maior_desafio_gerente_outro', 'objetivo_12m_outro']) {
+    expect(answers.find(a => a.step_name === k), k).toEqual({ step_name: k, path: 'gerente' });
+  }
+  const flat = await page.evaluate(() => JSON.stringify((window.dataLayer || []).map(a => Array.from(a))));
+  expect(flat).not.toContain('segredo');
 });
 
 test('critério 5: trocar a posição limpa o outro caminho; contador e barra seguem o caminho ativo', async ({ page }) => {
@@ -451,21 +450,14 @@ test('critério 5: trocar a posição limpa o outro caminho; contador e barra se
   await escolher(page, 'posicao', GERENTE);
   await expect(page.locator('#q-nome_completo')).toBeVisible({ timeout: 2000 });
 
-  // As respostas do empresário foram apagadas e a barra tem o total do gerente (9) na etapa 2.
+  // As respostas do empresário foram apagadas e a barra tem o total do gerente (8) na etapa 2.
   await expect(page.locator('input[name=maior_problema_gestao]:checked')).toHaveCount(0);
   await expect(page.locator('#maior_problema_gestao_outro')).toHaveValue('');
-  await expect(page.locator('#dots .dot')).toHaveCount(9);
+  await expect(page.locator('#dots .dot')).toHaveCount(8);
   expect(await page.locator('#dots .dot').evaluateAll(d => d.findIndex(x => x.classList.contains('act')))).toBe(1);
 
   await contatoDoGerente(page);
-  await escolher(page, 'vinculo', 'CLT');
-  await expect(page.locator('#q-pessoas_lideradas')).toBeVisible({ timeout: 2000 });
-  await escolher(page, 'pessoas_lideradas', '3 a 5');
-  await expect(page.locator('#q-maior_desafio_gerente')).toBeVisible({ timeout: 2000 });
-  await escolher(page, 'maior_desafio_gerente', 'O time me procura para quase tudo');
-  await expect(page.locator('#q-objetivo_12m')).toBeVisible({ timeout: 2000 });
-  await escolher(page, 'objetivo_12m', 'Liderar com menos desgaste');
-  await expect(page.locator('#q-faturamento_gerente')).toBeVisible({ timeout: 2000 });
+  await respostasDoGerente(page);
   await escolher(page, 'faturamento_gerente', 'R$ 5 a 8 mil');
   await page.locator('#next').click();
   await page.waitForURL(/obrigada\.html/, { timeout: 8000 });
@@ -480,11 +472,13 @@ test('critério 5: trocar a posição limpa o outro caminho; contador e barra se
   await escolher(page, 'posicao', GERENTE);
   await contatoDoGerente(page);
   await escolher(page, 'vinculo', 'PJ');
-  await expect(page.locator('#q-pessoas_lideradas')).toBeVisible({ timeout: 2000 });
+  await expect(page.locator('#q-maior_desafio_gerente_outro')).toBeVisible({ timeout: 2000 });
+  await page.fill('#maior_desafio_gerente_outro', 'texto do gerente');
   for (let i = 0; i < 5; i++) await page.locator('#prev').click();
   await escolher(page, 'posicao', EMPRESARIO);
   await expect(page.locator('#q-maior_problema_gestao')).toBeVisible({ timeout: 2000 });
   await expect(page.locator('input[name=vinculo]:checked')).toHaveCount(0);
+  await expect(page.locator('#maior_desafio_gerente_outro')).toHaveValue('');
   await expect(page.locator('#dots .dot')).toHaveCount(8);
 });
 
@@ -495,13 +489,10 @@ test('critério 7: eventos GA4 do gerente levam path e nenhum dado pessoal nem t
   await escolher(page, 'posicao', GERENTE);
   await contatoDoGerente(page);
   await escolher(page, 'vinculo', 'CLT');
-  await expect(page.locator('#q-pessoas_lideradas')).toBeVisible({ timeout: 2000 });
-  await escolher(page, 'pessoas_lideradas', '11 a 20');
-  await expect(page.locator('#q-maior_desafio_gerente')).toBeVisible({ timeout: 2000 });
-  await escolher(page, 'maior_desafio_gerente', 'Outro');
+  await expect(page.locator('#q-maior_desafio_gerente_outro')).toBeVisible({ timeout: 2000 });
   await page.fill('#maior_desafio_gerente_outro', 'segredo do gerente');
   await page.locator('#next').click();
-  await expect(page.locator('#q-objetivo_12m')).toBeVisible();
+  await expect(page.locator('#q-objetivo_12m_outro')).toBeVisible();
 
   const events = (await ga()).filter(e => e[0].startsWith('form_'));
   expect(events.length).toBeGreaterThan(10);
@@ -549,41 +540,36 @@ test('critério 2: faixas novas de tamanho_equipe (D1)', async ({ page }) => {
 // Devolutivas e fechamento do gerente (publicado em 27/10)
 // ---------------------------------------------------------------------------
 
-test('devolutivas do gerente aparecem na etapa seguinte à pergunta que as alimenta', async ({ page }) => {
+test('devolutivas do gerente: vínculo na etapa do desafio; depois do desafio, sempre a de "Outro"', async ({ page }) => {
   await page.goto('/formulario.html');
   await escolher(page, 'posicao', GERENTE);
   await contatoDoGerente(page);
 
   await escolher(page, 'vinculo', 'CLT');
-  await expect(page.locator('#q-pessoas_lideradas')).toBeVisible({ timeout: 2000 });
-  await expect(page.locator('#an-pessoas_lideradas .cf-an-kicker')).toHaveText('Como isso muda a análise');
-  await expect(page.locator('#an-pessoas_lideradas .cf-an-axis')).toHaveText('O que está no seu alcance');
-  await expect(page.locator('#an-pessoas_lideradas .cf-an-text')).toHaveText('Como CLT, você tem limites de decisão definidos pela empresa. Eu olho o que você já pode mudar na condução do time sem pedir autorização a ninguém.');
+  await expect(page.locator('#q-maior_desafio_gerente_outro')).toBeVisible({ timeout: 2000 });
+  await expect(page.locator('#an-maior_desafio_gerente_outro .cf-an-kicker')).toHaveText('Como isso muda a análise');
+  await expect(page.locator('#an-maior_desafio_gerente_outro .cf-an-axis')).toHaveText('O que está no seu alcance');
+  await expect(page.locator('#an-maior_desafio_gerente_outro .cf-an-text')).toHaveText('Como CLT, você tem limites de decisão definidos pela empresa. Eu olho o que você já pode mudar na condução do time sem pedir autorização a ninguém.');
 
-  await escolher(page, 'pessoas_lideradas', '11 a 20');
-  await expect(page.locator('#q-maior_desafio_gerente')).toBeVisible({ timeout: 2000 });
-  await expect(page.locator('#an-maior_desafio_gerente .cf-an-kicker')).toHaveText('A prioridade no tamanho do seu time');
-  await expect(page.locator('#an-maior_desafio_gerente .cf-an-axis')).toHaveText('Quem decide o quê');
-
-  await escolher(page, 'maior_desafio_gerente', 'Preciso cobrar pendências uma por uma');
-  await expect(page.locator('#q-objetivo_12m')).toBeVisible({ timeout: 2000 });
-  await expect(page.locator('#an-objetivo_12m .cf-an-kicker')).toHaveText('O que eu vou analisar no seu caso');
-  await expect(page.locator('#an-objetivo_12m .cf-an-axis')).toHaveText('Acompanhamento das entregas');
-  await expect(page.locator('#an-objetivo_12m .cf-an-text')).toHaveText('Na sua sessão eu olho onde ficam as pendências, as prioridades e os responsáveis, para você saber o status sem precisar perguntar.');
-
-  // Voltar e trocar a resposta troca o bloco.
-  await page.locator('#prev').click();
-  await escolher(page, 'maior_desafio_gerente', 'Outro');
-  await page.fill('#maior_desafio_gerente_outro', 'qualquer coisa');
+  await page.fill('#maior_desafio_gerente_outro', 'O time não segue o combinado');
   await page.locator('#next').click();
-  await expect(page.locator('#an-objetivo_12m .cf-an-axis')).toHaveText('Os pontos mais frágeis do time');
+  await expect(page.locator('#q-objetivo_12m_outro')).toBeVisible();
+  await expect(page.locator('#an-objetivo_12m_outro .cf-an-kicker')).toHaveText('O que eu vou analisar no seu caso');
+  await expect(page.locator('#an-objetivo_12m_outro .cf-an-axis')).toHaveText('Os pontos mais frágeis do time');
+  await expect(page.locator('#an-objetivo_12m_outro .cf-an-text')).toHaveText('Na sua sessão eu olho como você acompanha o time, como as decisões chegam até você e o que já custou caro, para definir por onde começar.');
+
+  // Sem devolutiva de objetivo: o faturamento não mostra bloco.
+  await page.fill('#objetivo_12m_outro', 'Organizar a rotina');
+  await page.locator('#next').click();
+  await expect(page.locator('#q-faturamento_gerente')).toBeVisible({ timeout: 2000 });
+  await expect(page.locator('#an-faturamento_gerente')).toBeHidden();
 });
 
 test('toda opção que alimenta uma devolutiva tem texto (nenhum bloco vazio)', async ({ page }) => {
   await page.goto('/formulario.html');
   const faltam = await page.evaluate(() => {
     const out = [];
-    for (const campo of ['maior_problema_gestao', 'modelo_negocio', 'tamanho_equipe', 'vinculo', 'pessoas_lideradas', 'maior_desafio_gerente']) {
+    for (const campo of ['maior_problema_gestao', 'modelo_negocio', 'tamanho_equipe', 'vinculo']) {
       const grupo = FormCopy.ANALISE[campo];
       for (const r of document.querySelectorAll('input[name=' + campo + ']')) {
         const e = grupo && grupo.by[r.value];
@@ -630,28 +616,18 @@ test('critério 11: obrigada do gerente com fechamento acima da nota "em anális
   await page.goto(URL);
   await escolher(page, 'posicao', GERENTE);
   await contatoDoGerente(page);
-  await escolher(page, 'vinculo', 'PJ');
-  await expect(page.locator('#q-pessoas_lideradas')).toBeVisible({ timeout: 2000 });
-  await escolher(page, 'pessoas_lideradas', '6 a 10');
-  await expect(page.locator('#q-maior_desafio_gerente')).toBeVisible({ timeout: 2000 });
-  await escolher(page, 'maior_desafio_gerente', 'O time me procura para quase tudo');
-  await expect(page.locator('#q-objetivo_12m')).toBeVisible({ timeout: 2000 });
-  await escolher(page, 'objetivo_12m', 'Liderar com menos desgaste');
-  await expect(page.locator('#q-faturamento_gerente')).toBeVisible({ timeout: 2000 });
+  await respostasDoGerente(page, 'PJ', 'segredo do desafio', 'segredo do objetivo');
   await escolher(page, 'faturamento_gerente', 'R$ 5 a 8 mil');
   await page.locator('#next').click();
   await page.waitForURL(/obrigada\.html/, { timeout: 8000 });
 
-  // be_perfil: o caminho e o que o fechamento usa; nada de contato nem texto livre.
+  // be_perfil: só o caminho e o nome (Emenda 2); nada de contato nem texto livre.
   const perfil = JSON.parse(await page.evaluate(() => localStorage.getItem('be_perfil')));
-  expect(perfil).toEqual({
-    caminho: 'gerente', nome: 'Gil', pessoas: '6 a 10',
-    desafio: 'O time me procura para quase tudo', objetivo: 'Liderar com menos desgaste',
-  });
+  expect(perfil).toEqual({ caminho: 'gerente', nome: 'Gil' });
 
   await expect(page.locator('#titulo')).toHaveText('Aplicação recebida, Gil.');
   await expect(page.locator('#fechamento')).toHaveText(
-    'Gil, liderar um time de 6 a 10 pessoas que te procura para quase tudo deixa o seu próprio trabalho para o fim do dia. Na sessão vamos definir o que o time pode decidir sem você. E vamos ver como fazer isso com menos desgaste para você e para o time.');
+    'Gil, liderar um time traz questões bem específicas. Na sessão vamos olhar como você conduz o time hoje e por onde começar a mudar.');
   await expect(page.locator('#nota-analise')).toBeVisible();
   await expect(page.locator('#agendamento')).toBeHidden(); // sem seletor de datas
   const antes = await page.evaluate(() => !!(document.getElementById('fechamento').compareDocumentPosition(document.getElementById('nota-analise')) & Node.DOCUMENT_POSITION_FOLLOWING));

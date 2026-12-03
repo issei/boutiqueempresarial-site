@@ -60,14 +60,13 @@ const RESPOSTAS = {
   tamanho_equipe: '5 a 15 colaboradores',
   faturamento_mensal: 'Até R$ 30 mil/mês',
   vinculo: 'CLT',
-  pessoas_lideradas: '6 a 10',
-  maior_desafio_gerente: 'Sou cobrado pelo resultado, mas não consigo mostrar o que o time entrega', // a mais longa (72)
-  objetivo_12m: 'Ser reconhecido pelo resultado do time',
+  maior_desafio_gerente_outro: 'O time me procura para quase tudo e não consigo mostrar o que entregamos', // Emenda 2: texto livre
+  objetivo_12m_outro: 'Ser reconhecido pelo resultado do time',
   faturamento_gerente: 'Acima de R$ 20 mil',
 };
 const CAMINHOS = [
   ['empresário', 'Sou dono ou sócio', 8],
-  ['gerente', 'Lidero um time na empresa (gerente, coordenador, supervisor)', 9], // Emenda 1: + faturamento
+  ['gerente', 'Lidero um time na empresa (gerente, coordenador, supervisor)', 8], // Emenda 2: sai pessoas_lideradas
 ];
 
 for (const [nome, posicao, total] of CAMINHOS) {
@@ -103,13 +102,13 @@ for (const [nome, posicao, total] of CAMINHOS) {
       if (await radio.count()) {
         await radio.check({ force: true }); // avança sozinha (380 ms)
       } else {
-        await page.locator(`.step.a input[name=${id}]`).fill(resposta);
+        await page.locator(`.step.a [name=${id}]`).fill(resposta);
         await page.locator('#next').click();
       }
       await expect(page.locator('.step.a')).not.toHaveAttribute('data-id', id);
     }
     expect(vistas).toEqual(nome === 'gerente'
-      ? ['posicao', 'nome_completo', 'email', 'whatsapp', 'vinculo', 'pessoas_lideradas', 'maior_desafio_gerente', 'objetivo_12m', 'faturamento_gerente']
+      ? ['posicao', 'nome_completo', 'email', 'whatsapp', 'vinculo', 'maior_desafio_gerente_outro', 'objetivo_12m_outro', 'faturamento_gerente']
       : ['posicao', 'maior_problema_gestao', 'nome_completo', 'whatsapp', 'email', 'modelo_negocio', 'tamanho_equipe', 'faturamento_mensal']);
   });
 }

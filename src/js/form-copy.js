@@ -104,7 +104,8 @@
       },
     },
 
-    // Caminho do gerente. Cada bloco aparece na etapa SEGUINTE à pergunta que o alimenta.
+    // Caminho do gerente. Cada bloco aparece na etapa SEGUINTE à pergunta que o alimenta. Emenda 2: o do
+    // vínculo aparece na etapa do desafio; depois do desafio (resposta aberta) vem sempre o de "Outro".
     vinculo: {
       kicker: "Como isso muda a análise",
       by: {
@@ -118,46 +119,9 @@
         },
       },
     },
-    pessoas_lideradas: {
-      kicker: "A prioridade no tamanho do seu time",
-      by: {
-        "3 a 5": {
-          axis: "Perto de cada pessoa",
-          text: "Com 3 a 5 pessoas você fala com todo mundo todo dia, e por isso tudo chega até você. Eu olho o que cada pessoa já pode decidir sem te procurar.",
-        },
-        "6 a 10": {
-          axis: "Acompanhar sem perguntar",
-          text: "De 6 a 10 pessoas já não dá para saber o status de tudo de cabeça. Eu olho como você acompanha as entregas sem perguntar uma por uma.",
-        },
-        "11 a 20": {
-          axis: "Quem decide o quê",
-          text: "De 11 a 20 pessoas você precisa de gente que decida no seu lugar. Eu olho quem pode assumir parte das decisões e como você acompanha o que foi decidido.",
-        },
-        "Mais de 20": {
-          axis: "Coordenar sem centralizar",
-          text: "Com mais de 20 pessoas respondendo diretamente a você, não dá para acompanhar cada uma de perto. Eu olho quem pode coordenar parte do time e como as informações e as decisões chegam até você.",
-        },
-      },
-    },
     maior_desafio_gerente: {
       kicker: "O que eu vou analisar no seu caso",
       by: {
-        "O time me procura para quase tudo": {
-          axis: "Dependência de você",
-          text: "Na sua sessão eu separo o que precisa mesmo da sua autorização do que o time pode resolver sozinho, se souber que pode.",
-        },
-        "Preciso cobrar pendências uma por uma": {
-          axis: "Acompanhamento das entregas",
-          text: "Na sua sessão eu olho onde ficam as pendências, as prioridades e os responsáveis, para você saber o status sem precisar perguntar.",
-        },
-        "Tenho dificuldade de cobrar e dar retorno sem desgastar a relação": {
-          axis: "Cobrança e retorno",
-          text: "Na sua sessão eu olho como e quando você dá retorno ao time, para a cobrança virar uma rotina combinada e não uma conversa difícil.",
-        },
-        "Sou cobrado pelo resultado, mas não consigo mostrar o que o time entrega": {
-          axis: "Visibilidade do resultado",
-          text: "Na sua sessão eu olho como o trabalho do time é registrado hoje, para você mostrar com números o que foi entregue.",
-        },
         Outro: {
           axis: "Os pontos mais frágeis do time",
           text: "Na sua sessão eu olho como você acompanha o time, como as decisões chegam até você e o que já custou caro, para definir por onde começar.",
@@ -225,40 +189,9 @@
     outro_segmento_outro: "[Nome], com [Tamanho do Time] e faturamento de [Faturamento], cada empresa tem falhas específicas na operação. Na sessão vamos mapear a rotina do seu time e organizar as etapas.",
   };
 
-  // Caminho do gerente — fechamento da obrigada (publicado em 27/10; a Talita valida no site).
-  // [Pessoas] ← pessoas_lideradas; o fechamento sai acima da nota "em análise" (D7).
-  var PESSOAS_LIDERADAS_COM = {
-    "3 a 5": "um time de 3 a 5 pessoas",
-    "6 a 10": "um time de 6 a 10 pessoas",
-    "11 a 20": "um time de 11 a 20 pessoas",
-    "Mais de 20": "um time de mais de 20 pessoas",
-  };
-
-  // slug ← maior_desafio_gerente
-  var DESAFIO_GERENTE_SLUG = {
-    "O time me procura para quase tudo": "quase_tudo",
-    "Preciso cobrar pendências uma por uma": "pendencias",
-    "Tenho dificuldade de cobrar e dar retorno sem desgastar a relação": "retorno",
-    "Sou cobrado pelo resultado, mas não consigo mostrar o que o time entrega": "resultado",
-    Outro: "outro",
-  };
-
-  var FECHAMENTO_GERENTE = {
-    quase_tudo: "[Nome], liderar [Pessoas] que te procura para quase tudo deixa o seu próprio trabalho para o fim do dia. Na sessão vamos definir o que o time pode decidir sem você.",
-    pendencias: "[Nome], com [Pessoas], cobrar pendência por pendência ocupa o dia inteiro. Na sessão vamos montar uma rotina para você acompanhar as entregas sem perguntar uma por uma.",
-    retorno: "[Nome], com [Pessoas], cobrar e dar retorno sem uma rotina vira conversa difícil. Na sessão vamos combinar quando e como o retorno acontece.",
-    resultado: "[Nome], você responde pelo resultado de [Pessoas], mas o que o time entrega não aparece. Na sessão vamos organizar o registro das entregas para o resultado ficar visível.",
-    outro: "[Nome], liderar [Pessoas] traz questões bem específicas. Na sessão vamos olhar como você conduz o time hoje e por onde começar a mudar.",
-  };
-
-  // Frase final, por objetivo em 12 meses. "Outro" fica sem frase.
-  var OBJETIVO_FRASE = {
-    "Ser reconhecido pelo resultado do time": "E vamos ver como o resultado do seu time aparece para quem avalia o seu trabalho.",
-    "Crescer de cargo": "E vamos ver como essa mudança prepara você para o próximo cargo.",
-    "Ter tempo para o trabalho que só eu faço": "E vamos ver quanto tempo isso devolve para o trabalho que só você faz.",
-    "Liderar com menos desgaste": "E vamos ver como fazer isso com menos desgaste para você e para o time.",
-    Outro: "",
-  };
+  // Caminho do gerente — fechamento da obrigada, único (Emenda 2: sem faixa de pessoas, sem opção de
+  // desafio e sem frase por objetivo). Sai acima da nota "em análise" (D7).
+  var FECHAMENTO_GERENTE = "[Nome], liderar um time traz questões bem específicas. Na sessão vamos olhar como você conduz o time hoje e por onde começar a mudar.";
 
   // Replace literal dos três tokens — a copy é editada pela autora, não deve exigir
   // toque em código (template string exigiria). Sem [Nome], a frase abre sem vocativo.
@@ -281,10 +214,7 @@
     AXIS_SLUG: AXIS_SLUG,
     SEG_SLUG: SEG_SLUG,
     FECHAMENTO: FECHAMENTO,
-    PESSOAS_LIDERADAS_COM: PESSOAS_LIDERADAS_COM,
-    DESAFIO_GERENTE_SLUG: DESAFIO_GERENTE_SLUG,
     FECHAMENTO_GERENTE: FECHAMENTO_GERENTE,
-    OBJETIVO_FRASE: OBJETIVO_FRASE,
     preencher: preencher,
   };
 })(window);

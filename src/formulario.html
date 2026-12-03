@@ -1052,7 +1052,7 @@
                 <p class="err" id="err-faturamento_mensal" aria-live="polite">Selecione uma opção.</p>
             </div>
 
-            <!-- Caminho do gerente: vínculo, pessoas lideradas, maior desafio, objetivo, faturamento (nome, e-mail e WhatsApp são as etapas de contato, compartilhadas) -->
+            <!-- Caminho do gerente: vínculo, maior desafio, objetivo, faturamento (nome, e-mail e WhatsApp são as etapas de contato, compartilhadas) -->
             <div class="step" data-id="vinculo" data-path="gerente">
                 <fieldset>
                     <legend id="q-vinculo">Qual é o seu vínculo com a empresa?</legend>
@@ -1064,54 +1064,21 @@
                 <p class="err" id="err-vinculo" aria-live="polite">Selecione uma opção.</p>
             </div>
 
-            <div class="step" data-id="pessoas_lideradas" data-path="gerente">
-                <div class="cf-an" id="an-pessoas_lideradas" aria-live="off" hidden></div>
-                <fieldset>
-                    <legend id="q-pessoas_lideradas">Quantas pessoas respondem diretamente a você?</legend>
-                    <div class="cf-opts" role="radiogroup" aria-labelledby="q-pessoas_lideradas">
-                        <label class="cf-opt"><input type="radio" name="pessoas_lideradas" value="3 a 5"><span class="cf-opt-n" aria-hidden="true">01</span><span>3 a 5</span></label>
-                        <label class="cf-opt"><input type="radio" name="pessoas_lideradas" value="6 a 10"><span class="cf-opt-n" aria-hidden="true">02</span><span>6 a 10</span></label>
-                        <label class="cf-opt"><input type="radio" name="pessoas_lideradas" value="11 a 20"><span class="cf-opt-n" aria-hidden="true">03</span><span>11 a 20</span></label>
-                        <label class="cf-opt"><input type="radio" name="pessoas_lideradas" value="Mais de 20"><span class="cf-opt-n" aria-hidden="true">04</span><span>Mais de 20</span></label>
-                    </div>
-                </fieldset>
-                <p class="err" id="err-pessoas_lideradas" aria-live="polite">Selecione uma opção.</p>
+            <!-- Emenda 2 (formulario-dois-caminhos.md): desafio e objetivo do gerente são resposta aberta; o texto não vai ao GA4 nem à Meta. -->
+            <div class="step" data-id="maior_desafio_gerente_outro" data-path="gerente">
+                <div class="cf-an" id="an-maior_desafio_gerente_outro" aria-live="off" hidden></div>
+                <h2 id="q-maior_desafio_gerente_outro">Qual é o maior desafio com o seu time hoje?</h2>
+                <textarea name="maior_desafio_gerente_outro" id="maior_desafio_gerente_outro" rows="3" required
+                    aria-labelledby="q-maior_desafio_gerente_outro" aria-describedby="err-maior_desafio_gerente_outro"></textarea>
+                <p class="err" id="err-maior_desafio_gerente_outro" aria-live="polite">Conte o seu maior desafio com o time.</p>
             </div>
 
-            <div class="step" data-id="maior_desafio_gerente" data-path="gerente">
-                <div class="cf-an" id="an-maior_desafio_gerente" aria-live="off" hidden></div>
-                <fieldset>
-                    <legend id="q-maior_desafio_gerente">Qual é o maior desafio com o seu time hoje?</legend>
-                    <div class="cf-opts" role="radiogroup" aria-labelledby="q-maior_desafio_gerente">
-                        <label class="cf-opt"><input type="radio" name="maior_desafio_gerente" value="O time me procura para quase tudo"><span class="cf-opt-n" aria-hidden="true">01</span><span>O time me procura para quase tudo</span></label>
-                        <label class="cf-opt"><input type="radio" name="maior_desafio_gerente" value="Preciso cobrar pendências uma por uma"><span class="cf-opt-n" aria-hidden="true">02</span><span>Preciso cobrar pendências uma por uma</span></label>
-                        <label class="cf-opt"><input type="radio" name="maior_desafio_gerente" value="Tenho dificuldade de cobrar e dar retorno sem desgastar a relação"><span class="cf-opt-n" aria-hidden="true">03</span><span>Tenho dificuldade de cobrar e dar retorno sem desgastar a relação</span></label>
-                        <label class="cf-opt"><input type="radio" name="maior_desafio_gerente" value="Sou cobrado pelo resultado, mas não consigo mostrar o que o time entrega"><span class="cf-opt-n" aria-hidden="true">04</span><span>Sou cobrado pelo resultado, mas não consigo mostrar o que o time entrega</span></label>
-                        <label class="cf-opt"><input type="radio" name="maior_desafio_gerente" data-other="maior_desafio_gerente_outro" value="Outro"><span class="cf-opt-n" aria-hidden="true">05</span><span>Outro</span></label>
-                        <input type="text" class="oth h" name="maior_desafio_gerente_outro"
-                            id="maior_desafio_gerente_outro" placeholder="Qual?"
-                            aria-label="Especifique o maior desafio com o time">
-                    </div>
-                </fieldset>
-                <p class="err" id="err-maior_desafio_gerente" aria-live="polite">Selecione uma opção.</p>
-            </div>
-
-            <div class="step" data-id="objetivo_12m" data-path="gerente">
-                <div class="cf-an" id="an-objetivo_12m" aria-live="off" hidden></div>
-                <fieldset>
-                    <legend id="q-objetivo_12m">O que você quer conquistar nos próximos 12 meses?</legend>
-                    <div class="cf-opts" role="radiogroup" aria-labelledby="q-objetivo_12m">
-                        <label class="cf-opt"><input type="radio" name="objetivo_12m" value="Ser reconhecido pelo resultado do time"><span class="cf-opt-n" aria-hidden="true">01</span><span>Ser reconhecido pelo resultado do time</span></label>
-                        <label class="cf-opt"><input type="radio" name="objetivo_12m" value="Crescer de cargo"><span class="cf-opt-n" aria-hidden="true">02</span><span>Crescer de cargo</span></label>
-                        <label class="cf-opt"><input type="radio" name="objetivo_12m" value="Ter tempo para o trabalho que só eu faço"><span class="cf-opt-n" aria-hidden="true">03</span><span>Ter tempo para o trabalho que só eu faço</span></label>
-                        <label class="cf-opt"><input type="radio" name="objetivo_12m" value="Liderar com menos desgaste"><span class="cf-opt-n" aria-hidden="true">04</span><span>Liderar com menos desgaste</span></label>
-                        <label class="cf-opt"><input type="radio" name="objetivo_12m" data-other="objetivo_12m_outro" value="Outro"><span class="cf-opt-n" aria-hidden="true">05</span><span>Outro</span></label>
-                        <input type="text" class="oth h" name="objetivo_12m_outro"
-                            id="objetivo_12m_outro" placeholder="Qual?"
-                            aria-label="Especifique o objetivo nos próximos 12 meses">
-                    </div>
-                </fieldset>
-                <p class="err" id="err-objetivo_12m" aria-live="polite">Selecione uma opção.</p>
+            <div class="step" data-id="objetivo_12m_outro" data-path="gerente">
+                <div class="cf-an" id="an-objetivo_12m_outro" aria-live="off" hidden></div>
+                <h2 id="q-objetivo_12m_outro">O que você quer conquistar nos próximos 6 meses?</h2>
+                <textarea name="objetivo_12m_outro" id="objetivo_12m_outro" rows="3" required
+                    aria-labelledby="q-objetivo_12m_outro" aria-describedby="err-objetivo_12m_outro"></textarea>
+                <p class="err" id="err-objetivo_12m_outro" aria-live="polite">Conte o que você quer conquistar.</p>
             </div>
 
             <!-- Emenda 1 (formulario-dois-caminhos.md): última etapa do gerente; a faixa não vai à Meta nem ao GA4 (D9). -->
@@ -1165,11 +1132,11 @@
 
             /* Sequência de etapas de cada caminho (docs/specs/design/formulario-dois-caminhos.md).
              * As etapas de contato são as mesmas nos dois; só a ordem muda (D4). Antes de a posição
-             * ser escolhida vale a do empresário (8 etapas; o gerente tem 9, Emenda 1). nav(), o contador e a
+             * ser escolhida vale a do empresário (8 etapas; o gerente também tem 8, Emenda 2). nav(), o contador e a
              * barra derivam da sequência ativa. */
             var SEQ = {
                 empresario: ["posicao", "maior_problema_gestao", "nome_completo", "whatsapp", "email", "modelo_negocio", "tamanho_equipe", "faturamento_mensal"],
-                gerente: ["posicao", "nome_completo", "email", "whatsapp", "vinculo", "pessoas_lideradas", "maior_desafio_gerente", "objetivo_12m", "faturamento_gerente"]
+                gerente: ["posicao", "nome_completo", "email", "whatsapp", "vinculo", "maior_desafio_gerente_outro", "objetivo_12m_outro", "faturamento_gerente"]
             };
             var POSICAO = {
                 "Sou dono ou sócio": "empresario",
@@ -1198,10 +1165,11 @@
             // Etapa que mostra o bloco de análise (#an-<id>) e a pergunta cuja resposta ele lê.
             var ANALYSIS_SOURCE = {
                 nome_completo: "maior_problema_gestao", tamanho_equipe: "modelo_negocio", faturamento_mensal: "tamanho_equipe",
-                // Caminho do gerente: cada bloco lê a resposta da etapa anterior.
-                pessoas_lideradas: "vinculo", maior_desafio_gerente: "pessoas_lideradas", objetivo_12m: "maior_desafio_gerente",
-                faturamento_gerente: "objetivo_12m"
+                // Caminho do gerente (Emenda 2): o vínculo aparece na etapa do desafio; depois do desafio
+                // (resposta aberta) vem sempre o bloco de "Outro" (ANALYSIS_KEY).
+                maior_desafio_gerente_outro: "vinculo", objetivo_12m_outro: "maior_desafio_gerente"
             };
+            var ANALYSIS_KEY = { objetivo_12m_outro: "Outro" };
 
             function fieldValue(name) {
                 var radio = form.querySelector('input[name="' + name + '"][type=radio]:checked');
@@ -1223,7 +1191,7 @@
                 var box = document.getElementById("an-" + seq[current]);
                 if (!box) return;
                 var group = src && window.FormCopy && FormCopy.ANALISE[src];
-                var entry = group && group.by[fieldValue(src)];
+                var entry = group && group.by[ANALYSIS_KEY[seq[current]] || fieldValue(src)];
                 if (!entry) { box.hidden = true; box.innerHTML = ""; return; }
                 box.hidden = false;
                 box.innerHTML = '<span class="cf-an-kicker">' + group.kicker + '</span>'
@@ -1254,7 +1222,7 @@
 
             // Apaga as respostas de uma etapa (troca de caminho).
             function clearAnswers(step) {
-                Array.prototype.forEach.call(step.querySelectorAll("input"), function (el) {
+                Array.prototype.forEach.call(step.querySelectorAll("input, textarea"), function (el) {
                     if (el.type === "radio" || el.type === "checkbox") el.checked = false; else el.value = "";
                 });
                 syncOther(step);
@@ -1369,7 +1337,7 @@
             }
 
             // Nome da etapa = name do primeiro campo, o mesmo id usado no payload.
-            function stepName(step) { return step.querySelector("input[name]").name; }
+            function stepName(step) { return step.querySelector("input[name], textarea[name]").name; }
 
             var stepStart = 0, begun = false, captured = false;
 
@@ -1405,7 +1373,7 @@
                 Array.prototype.forEach.call(dots, function (d, i) { d.classList.toggle("act", i === current); });
                 prgTxt.hidden = current !== 0;
                 btnPrev.classList.toggle("h", current === 0);
-                btnNext.innerText = current === TOTAL - 1 ? "Enviar aplicação" : "Próximo";
+                btnNext.innerText = current === TOTAL - 1 ? "Enviar aplicação" : (here.querySelector("textarea") ? "Continuar" : "Próximo");
                 renderAnalysis();
                 renderAck();
                 renderTransicao();
@@ -1467,6 +1435,10 @@
                     var d = localDigits(text.value);
                     if (d.length < 10 || d.length > 11) { markInvalid(text); showError(step, "Informe um WhatsApp válido com DDD."); return false; }
                 }
+
+                // Resposta aberta do gerente (Emenda 2): obrigatória; a mensagem é a do .err da etapa.
+                var area = step.querySelector("textarea");
+                if (area && !area.value.trim()) { markInvalid(area); showError(step); return false; }
 
                 if (radios.length) {
                     var picked = null;
@@ -1541,6 +1513,8 @@
                 if (e.target.name === "posicao") setPath(e.target.value);
                 // A faixa de faturamento do gerente não vai a nenhum evento (Emenda 1, D9): só a etapa.
                 if (e.target.type === "radio") track("form_answer", e.target.name === "faturamento_gerente" ? { step_name: e.target.name } : { step_name: e.target.name, answer: e.target.value });
+                // Resposta aberta: form_answer só com a etapa; o texto nunca vai ao GA4 (Emenda 2).
+                if (e.target.tagName === "TEXTAREA") track("form_answer", { step_name: e.target.name });
                 updateNextVisibility();
                 renderAck();
                 if (e.target.type === "radio" && isChoice()) {
@@ -1603,11 +1577,11 @@
                     if ((s.dataset.path || "").split(" ").indexOf(path || "empresario") !== -1) return;
                     Array.prototype.forEach.call(s.querySelectorAll("[name]"), function (el) { delete d[el.name]; });
                 });
-                // No gerente, as chaves do empresário vão vazias (o backend alinha colunas). Os
-                // "Outro" do gerente só vão com "Outro" marcado.
+                // No gerente, as chaves do empresário vão vazias (o backend alinha colunas). O desafio e o
+                // objetivo vão em texto nas chaves _outro; pessoas_lideradas, maior_desafio_gerente e
+                // objetivo_12m não existem mais no formulário (Emenda 2).
                 if (path === "gerente") {
                     ["modelo_negocio", "modelo_negocio_outro", "tamanho_equipe", "faturamento_mensal", "maior_problema_gestao", "maior_problema_gestao_outro"].forEach(function (k) { d[k] = ""; });
-                    ["maior_desafio_gerente_outro", "objetivo_12m_outro"].forEach(function (k) { if (!d[k]) delete d[k]; });
                 }
 
                 // Chave opcional ausente precisa existir para o backend alinhar colunas.
@@ -1685,15 +1659,12 @@
 
                 // be_perfil — conveniência de renderização do fechamento em obrigada.html.
                 // Nenhum dado novo: slugs derivados das próprias respostas (§3 da Fase 5).
-                // Leva o caminho; o do gerente só traz o que o fechamento dele usa (sem contato nem texto livre).
+                // Leva o caminho; o do gerente só traz o nome (fechamento único, Emenda 2; sem contato nem texto livre).
                 try {
                     var FC = window.FormCopy;
                     localStorage.setItem("be_perfil", JSON.stringify(path === "gerente" ? {
                         caminho: "gerente",
-                        nome: firstNameCap(payload.nome_completo),
-                        pessoas: payload.pessoas_lideradas,
-                        desafio: payload.maior_desafio_gerente,
-                        objetivo: payload.objetivo_12m
+                        nome: firstNameCap(payload.nome_completo)
                     } : {
                         caminho: "empresario",
                         eixo: (FC && FC.AXIS_SLUG[payload.maior_problema_gestao]) || "outro",
@@ -1733,9 +1704,9 @@
             function stepFields(step) {
                 var out = [], byName = {};
                 Array.prototype.forEach.call(step.querySelectorAll(
-                    "input[type=radio], input[type=text]:not(.oth), input[type=email], input[type=tel]"
+                    "input[type=radio], input[type=text]:not(.oth), input[type=email], input[type=tel], textarea"
                 ), function (el) {
-                    if (el.type !== "radio") { out.push({ name: el.name, tipo: el.type }); return; }
+                    if (el.type !== "radio") { out.push({ name: el.name, tipo: el.tagName === "TEXTAREA" ? "texto_livre" : el.type }); return; }
                     var f = byName[el.name];
                     if (!f) { f = byName[el.name] = { name: el.name, tipo: "radio", opcoes: [] }; out.push(f); }
                     f.opcoes.push(el.value);
@@ -1806,7 +1777,7 @@
                                 radio.dispatchEvent(new Event("change", { bubbles: true }));
                                 if (other) { other.value = outro; other.dispatchEvent(new Event("input", { bubbles: true })); }
                             } else {
-                                var el = step.querySelector('input[name="' + f.name + '"]');
+                                var el = step.querySelector('[name="' + f.name + '"]');
                                 el.value = valor;
                                 el.dispatchEvent(new Event("input", { bubbles: true }));
                                 el.dispatchEvent(new Event("change", { bubbles: true }));
