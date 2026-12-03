@@ -223,7 +223,8 @@ test.describe('analise', () => {
             'Não. Eu faço as perguntas e você responde com o que sabe da sua semana.',
             'Pela entrega que mais passa pela sua mão.',
         ]) expect(corpo).toContain(t);
-        await expect(page.locator('#f-desafio')).toHaveAttribute('placeholder', 'Ex.: muito retrabalho, tudo passa por mim, quem entra demora para aprender.');
+        await expect(page.locator('#f-desafio')).toHaveAttribute('placeholder', 'Ex.: aprovar entrega, responder cliente, fazer orçamento.');
+        await expect(page.locator('label[for="f-desafio"]')).toHaveText('O que hoje só anda se passar por você?');
         for (const antigo of ['Isso acontece com times bons', 'uma ferramenta nova, a IA', 'deixe aberta a ferramenta', 'Quanto custa?']) expect(corpo).not.toContain(antigo);
     });
 
@@ -268,6 +269,7 @@ test.describe('analise', () => {
         for (const id of ['nome_completo', 'whatsapp', 'email', 'faturamento_mensal', 'tamanho_equipe', 'desafio']) {
             await expect(page.locator(`#err-${id}`), `sem erro em ${id}`).toBeVisible();
         }
+        await expect(page.locator('#err-desafio')).toHaveText('Conte o que hoje só anda se passar por você.');
         await expect(page.locator('#f-nome')).toHaveAttribute('aria-invalid', 'true');
         await expect(page.locator('#f-nome')).toBeFocused();
         expect(dialogo, 'alerta do navegador').toBe(false);

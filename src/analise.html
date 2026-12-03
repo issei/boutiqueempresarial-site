@@ -753,8 +753,8 @@
                         <p class="campo-erro" id="err-tamanho_equipe" hidden></p>
                     </fieldset>
                     <div class="campo">
-                        <label for="f-desafio">Qual é o seu maior desafio com o seu time hoje?</label>
-                        <textarea id="f-desafio" name="desafio" rows="3" placeholder="Ex.: muito retrabalho, tudo passa por mim, quem entra demora para aprender." required aria-describedby="err-desafio"></textarea>
+                        <label for="f-desafio">O que hoje só anda se passar por você?</label>
+                        <textarea id="f-desafio" name="desafio" rows="3" placeholder="Ex.: aprovar entrega, responder cliente, fazer orçamento." required aria-describedby="err-desafio"></textarea>
                         <p class="campo-erro" id="err-desafio" hidden></p>
                     </div>
                     <button type="submit" class="btn btn-form" id="f-enviar">Quero a análise da minha operação</button>
@@ -954,7 +954,7 @@
                         : (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value("email")) ? "" : "Informe um e-mail válido."),
                     faturamento_mensal: value("faturamento_mensal") ? "" : "Selecione uma opção.",
                     tamanho_equipe: value("tamanho_equipe") ? "" : "Selecione uma opção.",
-                    desafio: value("desafio") ? "" : "Conte o seu maior desafio com o time."
+                    desafio: value("desafio") ? "" : "Conte o que hoje só anda se passar por você."
                 };
                 var primeiro = null;
                 Object.keys(erros).forEach(function (k) {
