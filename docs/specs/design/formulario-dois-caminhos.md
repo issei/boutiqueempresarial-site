@@ -1,6 +1,6 @@
 # Formulário com dois caminhos: empresário e gerente
 
-**Status**: Draft — decisões D1 a D7 aprovadas pelo Issei em 2026-10-25; textos do gerente aguardam revisão da Talita. Emenda 1 (faturamento do gerente, D8 e D9) aprovada em 2026-11-02, aguarda implementação
+**Status**: Draft — decisões D1 a D7 aprovadas pelo Issei em 2026-10-25; textos do gerente aguardam revisão da Talita. Emenda 1 (faturamento do gerente, D8 e D9) implementada (PR #59, 2026-11-03). Emenda 2 (perguntas abertas do gerente, D10 a D12) pedida em 2026-12-03, aguarda implementação
 **Fonte**: "Formulário de Diagnóstico — Especificação para o editor" (Talita, 2026-10-23)
 **Emenda**: `docs/specs/pages/formulario.md` §3 (contrato de dados) e §5.1 (colunas da planilha); `docs/specs/pages/aplicacao-conversacional.md` (fluxo e devolutivas); `docs/specs/design/formulario-tracking-funil.md` (parâmetro `path`)
 **CRM**: Spec 030 do `boutiqueempresarial-crm` (`specs/030-caminho-do-gerente-no-lead.md`) — **publicar o CRM antes deste site**
@@ -128,6 +128,30 @@ Nova última etapa do caminho gerente, depois de `objetivo_12m` (o gerente passa
 - Critérios: o gerente não avança sem resposta; contador e barra mostram 9 no gerente; payload do gerente com `faturamento_gerente`, do empresário sem; axe e 360 px como antes; `npm run gate` verde. Testes: `e2e/form-aplicacao.spec.js`, `tests/formulario-webmcp.spec.js`.
 - Arquivos: `src/formulario.html`, `apps_script_atualizado.gs`, os testes acima e esta spec.
 - Ordem: CRM (Spec 030 §11) → Apps Script → site.
+
+## Emenda 2 (2026-12-03): perguntas abertas do gerente
+
+**Pedido:** Issei, 2026-12-03. **CRM:** Spec 030 §12 (`boutiqueempresarial-crm`), publicar antes.
+
+| Hoje | Depois |
+| :-- | :-- |
+| 5 · Quantas pessoas respondem diretamente a você? (`pessoas_lideradas`, 4 faixas) | sai |
+| 6 · Qual é o maior desafio com o seu time hoje? (`maior_desafio_gerente`, 4 opções + Outro) | Qual é o maior desafio com o seu time hoje? (texto livre, `maior_desafio_gerente_outro`) |
+| 7 · O que você quer conquistar nos próximos 12 meses? (`objetivo_12m`, 4 opções + Outro) | O que você quer conquistar nos próximos 6 meses? (texto livre, `objetivo_12m_outro`) |
+
+O gerente passa a ter 8 etapas contando a posição: posição → nome → e-mail → WhatsApp → vínculo → maior desafio → objetivo → faturamento.
+
+- **D10 (Issei, 2026-12-03):** resposta aberta com mudança no CRM, não `Outro` + texto.
+- **D11 (CRM):** o texto vai nas chaves `maior_desafio_gerente_outro` e `objetivo_12m_outro`; `maior_desafio_gerente`, `objetivo_12m` e `pessoas_lideradas` vão vazias. Nenhuma chave nova no payload.
+- Campo de texto (`textarea`) obrigatório, mesmo padrão das etapas de texto (`h2` + campo + `.err`), com botão "Continuar". Mensagem de erro do desafio reaproveita a de `/analise`: "Conte o seu maior desafio com o time."; a do objetivo é "Conte o que você quer conquistar." (texto novo, aguarda ok do Issei).
+- **Devolutivas:** sai a de pessoas lideradas; a do vínculo passa a aparecer na etapa do desafio; depois do desafio aparece sempre a devolutiva já aprovada de `Outro` ("Os pontos mais frágeis do time").
+- **Obrigada (fechamento do gerente):** sem faixa de pessoas e sem opção de desafio, todo gerente recebe o fechamento de `Outro` sem o token `[Pessoas]`: "[Nome], liderar um time traz questões bem específicas. Na sessão vamos olhar como você conduz o time hoje e por onde começar a mudar." (ajuste mínimo do texto aprovado, aguarda ok do Issei/Talita). A frase final por objetivo sai (era só para as opções; `Outro` já ficava sem frase).
+- **Eventos:** GA4 `form_answer` dessas etapas sai sem `answer` (texto livre nunca vai ao GA4); Meta/CAPI inalterada (D6), o texto não vai.
+- **Apps Script:** sem mudança. O texto entra nas colunas "Desafio Gerente (Outro)" e "Objetivo (Outro)", que já existem; "Pessoas Lideradas", "Maior Desafio (Gerente)" e "Objetivo 12 meses" ficam vazias nos leads novos.
+- **WebMCP do formulário:** as duas etapas passam a declarar campo de texto, não lista; `pessoas_lideradas` sai.
+- Critérios: o gerente não avança com o texto vazio; contador e barra mostram 8 no gerente; payload do gerente com as duas chaves `_outro` preenchidas e sem `pessoas_lideradas`; nenhum `form_answer` leva o texto; obrigada do gerente mostra o fechamento novo; empresário inalterado; axe e 360 px como antes; `npm run gate` verde. Testes: `e2e/form-aplicacao.spec.js`, `tests/formulario-webmcp.spec.js`, `tests/obrigada.spec.js`, `tests/a11y.spec.js`.
+- Arquivos: `src/formulario.html`, `src/js/form-copy.js`, `src/obrigada.html` (se o fechamento estiver lá), os testes acima, `docs/specs/pages/formulario.md` (§3) e esta spec.
+- Ordem: CRM (Spec 030 §12) → site. Site antes do CRM perde o texto em silêncio.
 
 ## Textos do gerente (rascunho, aguarda revisão da Talita, D5)
 
