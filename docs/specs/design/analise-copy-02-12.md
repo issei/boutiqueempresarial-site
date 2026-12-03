@@ -2,7 +2,7 @@
 
 **Status:** texto vigente da `/analise` a partir de 02/12, pedido da Talita.
 Substitui, nos trechos abaixo, o texto de `home-analise-operacao.md` e de `analise-alteracoes-24-11.md`.
-Só texto: layout, CSS, JS, formulário e metadados de título/imagem não mudam.
+Só texto: layout, CSS, JS, campos do formulário e metadados de título/imagem não mudam.
 
 ## Trocas (ATUAL → NOVO)
 
@@ -41,7 +41,18 @@ Só texto: layout, CSS, JS, formulário e metadados de título/imagem não mudam
 
 Itálico (*…*) = trecho em `<em>`; negrito = `<strong>`, como já estava.
 
+## Formulário (`#aplicar`), segunda rodada
+
+Só texto. Campo (`name="desafio"`), validação e payload não mudam: a resposta continua indo para
+`maior_problema_gestao: "Outro"` com o texto em `maior_problema_gestao_outro`.
+
+| Onde | Atual | Novo |
+| :-- | :-- | :-- |
+| Pergunta aberta (rótulo de `#f-desafio`) | Qual é o seu maior desafio com o seu time hoje? | O que hoje só anda se passar por você? |
+| Placeholder | Ex.: muito retrabalho, tudo passa por mim, quem entra demora para aprender. | Ex.: aprovar entrega, responder cliente, fazer orçamento. |
+| Mensagem de erro (campo vazio) | Conte o seu maior desafio com o time. | Conte o que hoje só anda se passar por você. (proposta, aguarda o sim da Talita e do Issei: dúvida 1 do metaprompt) |
+
 ## Fora deste pedido
 
-Formulário (pergunta aberta, placeholder e mensagem de erro) e a imagem `og-analise.jpg`, que seguem com o Issei
-(metaprompt `docs/metaprompts/2026-12-02-site-analise-copy.md`, PR #63).
+A imagem `og-analise.jpg`, que segue com o Issei
+(metaprompt `docs/metaprompts/2026-12-02-site-analise-copy.md`, seção 5.12).
