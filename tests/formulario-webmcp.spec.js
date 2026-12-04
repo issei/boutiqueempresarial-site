@@ -6,7 +6,10 @@ import { test, expect } from '@playwright/test';
 // avançam, mas nunca enviam — o clique final é do visitante. O POST é interceptado
 // (fulfill) para o teste nunca gravar lead de verdade no Apps Script.
 
-const TEXTO = { nome_completo: 'Maria Silva', whatsapp: '11987654321', email: 'maria@exemplo.com.br' };
+const TEXTO = {
+  nome_completo: 'Maria Silva', whatsapp: '11987654321', email: 'maria@exemplo.com.br',
+  maior_desafio_gerente_outro: 'O time não segue o combinado', objetivo_12m_outro: 'Organizar a rotina do time', // Emenda 2
+};
 const EMPRESARIO = 'Sou dono ou sócio';
 const GERENTE = 'Lidero um time na empresa (gerente, coordenador, supervisor)';
 
@@ -77,7 +80,7 @@ test('critério 8: no empresário, campos do gerente estão fora do alcance das 
   expect(st.etapa_atual).toBe(2);
   expect(st.total_etapas).toBe(8);
   expect(st.campos.map((c) => c.name)).toEqual(['maior_problema_gestao']);
-  for (const campo of ['vinculo', 'pessoas_lideradas', 'maior_desafio_gerente', 'objetivo_12m', 'faturamento_gerente']) {
+  for (const campo of ['vinculo', 'maior_desafio_gerente_outro', 'objetivo_12m_outro', 'faturamento_gerente']) {
     await expect(call(page, 'answer_field', { campo, valor: 'CLT' })).rejects.toThrow(/fora da etapa atual/);
   }
 });
@@ -85,12 +88,14 @@ test('critério 8: no empresário, campos do gerente estão fora do alcance das 
 test('critério 8: no gerente, as tools percorrem só as etapas dele, na ordem da Talita', async ({ page }) => {
   let st = await call(page, 'get_form_state');
   st = await call(page, 'answer_field', { campo: 'posicao', valor: GERENTE });
-  expect(st.total_etapas).toBe(9); // Emenda 1
+  expect(st.total_etapas).toBe(8); // Emenda 2: sai pessoas_lideradas
 
   const vistos = [];
   for (let i = 1; i < st.total_etapas; i++) {
     expect(st.etapa_atual).toBe(i + 1);
     vistos.push(st.campos.map((c) => c.name));
+    // Emenda 2: desafio e objetivo são campo de texto, não lista.
+    if (/_outro$/.test(st.campos[0].name)) expect(st.campos).toEqual([{ name: st.campos[0].name, tipo: 'texto_livre', respondido: false }]);
     // Campos do empresário não existem para o agente neste caminho.
     await expect(call(page, 'answer_field', { campo: 'modelo_negocio', valor: 'Outro', outro: 'xx' })).rejects.toThrow(/fora da etapa atual/);
     await expect(call(page, 'answer_field', { campo: 'maior_problema_gestao', valor: 'Outro', outro: 'xx' })).rejects.toThrow(/fora da etapa atual/);
@@ -101,7 +106,7 @@ test('critério 8: no gerente, as tools percorrem só as etapas dele, na ordem d
     if (i < st.total_etapas - 1 && st.etapa_atual === i + 1) st = await call(page, 'next_step');
   }
   expect(vistos).toEqual([
-    ['nome_completo'], ['email'], ['whatsapp'], ['vinculo'], ['pessoas_lideradas'], ['maior_desafio_gerente'], ['objetivo_12m'], ['faturamento_gerente'],
+    ['nome_completo'], ['email'], ['whatsapp'], ['vinculo'], ['maior_desafio_gerente_outro'], ['objetivo_12m_outro'], ['faturamento_gerente'],
   ]);
   expect(st.etapa_atual).toBe(st.total_etapas);
   const fim = await call(page, 'next_step');
