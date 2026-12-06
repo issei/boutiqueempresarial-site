@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Facebook Domain Verification -->
+    <meta name="facebook-domain-verification" content="mwj9leq8r1nzwxtlmfc5ntempn8wst" />
+
+    <!-- Consent Mode v2 (padrão negado) — precede Pixel e GA4 de propósito: um
+         módulo é adiado e chegaria tarde. Interface em /js/cookie-consent.js;
+         contrato em docs/specs/design/cookie-consent.md -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        (function () {
+            var cat = null;
+            try {
+                var raw = JSON.parse(localStorage.getItem("be_consent") || "null");
+                if (raw && raw.v === 1) cat = raw.cat;
+            } catch (e) { /* modo privado: trata como quem ainda não decidiu */ }
+            window.__ccMarketing = !!(cat && cat.marketing);
+            gtag("consent", "default", {
+                ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+                analytics_storage: "denied", functionality_storage: "granted",
+                security_storage: "granted", wait_for_update: 500
+            });
+            if (cat) {
+                var s = function (on) { return on ? "granted" : "denied"; };
+                gtag("consent", "update", {
+                    ad_storage: s(cat.marketing), ad_user_data: s(cat.marketing),
+                    ad_personalization: s(cat.marketing), analytics_storage: s(cat.analytics)
+                });
+            }
+        })();
+    </script>
+    <script type="module" src="/js/cookie-consent.js"></script>
+    <script type="module" src="/js/attribution.js"></script>
+    <!-- Meta Pixel Code 2026 Implementation -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    var go=function(){s.parentNode.insertBefore(t,s)};
+    f.addEventListener('load',function(){'requestIdleCallback' in f?f.requestIdleCallback(go):setTimeout(go,1)})}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+
+    // Previne disparos fantasmas de rotas virtuais (Padrão 2026)
+    fbq.disablePushState = true;
+
+    // Ativa o Processamento Limitado de Dados (LDU) para LGPD/CCPA
+    // Pixel enfileira os eventos enquanto revogado e os libera no grant.
+    fbq('consent', window.__ccMarketing ? 'grant' : 'revoke');
+    fbq('dataProcessingOptions', ['LDU'], 1, 1000);
+
+    fbq('init', '1469019395044653');
+    fbq('track', 'PageView');
+    </script>
+    <!-- End Meta Pixel Code -->
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8HNXV7KTY9"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-8HNXV7KTY9');
+    </script>
+
+    <!-- Descoberta por agentes de IA (RFC 8288/9727/9728) - docs/AGENT_READINESS.md -->
+    <link rel="api-catalog" href="https://boutiqueempresarial.com.br/.well-known/api-catalog">
+    <link rel="service-desc" type="application/json" href="https://boutiqueempresarial.com.br/.well-known/ai-catalog.json">
+    <link rel="service-doc" type="text/plain" href="https://boutiqueempresarial.com.br/llms.txt">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="BoutiqueEmp" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Title: proposta literal da spec §1 (o do layout tem 69 caracteres); confirmar com a Talita (§9). -->
+    <title>Sem depender de você para tudo | Boutique Empresarial</title>
+
+    <meta name="description"
+        content="Seis meses para você parar de conferir tudo o que sai, conseguir se ausentar sem levar o notebook e crescer sabendo que o time dá conta de entregar.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://boutiqueempresarial.com.br/programa-empresario">
+    <link rel="alternate" type="text/markdown" href="https://boutiqueempresarial.com.br/programa-empresario.md">
+
+    <meta property="og:url" content="https://boutiqueempresarial.com.br/programa-empresario" />
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Boutique Empresarial">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Sem depender de você para tudo | Boutique Empresarial">
+    <meta property="og:description"
+        content="Seis meses para você parar de conferir tudo o que sai, conseguir se ausentar sem levar o notebook e crescer sabendo que o time dá conta de entregar.">
+    <meta property="og:image" content="https://boutiqueempresarial.com.br/og-programa-empresario.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sem depender de você para tudo | Boutique Empresarial">
+    <meta name="twitter:description"
+        content="Seis meses para você parar de conferir tudo o que sai, conseguir se ausentar sem levar o notebook e crescer sabendo que o time dá conta de entregar.">
+    <meta name="twitter:image" content="https://boutiqueempresarial.com.br/og-programa-empresario.jpg">
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/agendador.css">
+
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://boutiqueempresarial.com.br/#organization","name":"Boutique Empresarial","url":"https://boutiqueempresarial.com.br/","logo":"https://boutiqueempresarial.com.br/boutiquelogo.webp","sameAs":["https://www.linkedin.com/company/boutiqueempresarial"]},{"@type":"WebSite","@id":"https://boutiqueempresarial.com.br/#website","url":"https://boutiqueempresarial.com.br/","name":"Boutique Empresarial","publisher":{"@id":"https://boutiqueempresarial.com.br/#organization"},"inLanguage":"pt-BR"},{"@type":"Person","@id":"https://boutiqueempresarial.com.br/#talita","name":"Talita Issei","jobTitle":"Consultora de processos, indicadores e liderança","worksFor":{"@id":"https://boutiqueempresarial.com.br/#organization"}},{"@type":"WebPage","@id":"https://boutiqueempresarial.com.br/programa-empresario#webpage","url":"https://boutiqueempresarial.com.br/programa-empresario","name":"Sem depender de você para tudo | Boutique Empresarial","description":"Seis meses para você parar de conferir tudo o que sai, conseguir se ausentar sem levar o notebook e crescer sabendo que o time dá conta de entregar.","isPartOf":{"@id":"https://boutiqueempresarial.com.br/#website"},"author":{"@id":"https://boutiqueempresarial.com.br/#talita"},"inLanguage":"pt-BR","dateModified":"2026-12-06T00:00:00-03:00","primaryImageOfPage":{"@type":"ImageObject","url":"https://boutiqueempresarial.com.br/og-programa-empresario.jpg","width":1200,"height":630},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".aeo-tldr"]}},{"@type":"FAQPage","@id":"https://boutiqueempresarial.com.br/programa-empresario#faq","mainEntity":[{"@type":"Question","name":"Isso é consultoria de vendas?","acceptedAnswer":{"@type":"Answer","text":"Não. Eu não mexo no seu comercial. Eu olho como o trabalho é feito, conferido e decidido dentro da empresa, porque é ali que o dinheiro que entra se perde."}},{"@type":"Question","name":"Quem faz o trabalho, você ou o meu time?","acceptedAnswer":{"@type":"Answer","text":"O seu time constrói, porque é ele quem vai usar o processo no dia a dia. Eu faço o diagnóstico, organizo o que o time descreve, oriento cada etapa e valido o que foi feito."}},{"@type":"Question","name":"O meu time vai ter que parar para isso?","acceptedAnswer":{"@type":"Answer","text":"Não. O time dedica algumas horas por semana para descrever as atividades e configurar os processos, sem parar a operação."}},{"@type":"Question","name":"Preciso de uma ferramenta específica?","acceptedAnswer":{"@type":"Answer","text":"Não. O trabalho é feito com as ferramentas que a sua empresa já usa no dia a dia. Se ainda não usam nenhuma, isso entra na análise do primeiro mês."}},{"@type":"Question","name":"As sessões são online?","acceptedAnswer":{"@type":"Answer","text":"Sim. A conversa inicial e todas as sessões do acompanhamento são online."}},{"@type":"Question","name":"Qual é o investimento?","acceptedAnswer":{"@type":"Answer","text":"Os valores e as condições são apresentados na nossa conversa, depois que eu analisar a sua empresa e entendermos se o acompanhamento faz sentido para o seu momento."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://boutiqueempresarial.com.br/"},{"@type":"ListItem","position":2,"name":"Programa Empresário","item":"https://boutiqueempresarial.com.br/programa-empresario"}]}]}
+    </script>
+
+    <style>
+        /* Página /programa-empresario. Spec: docs/specs/pages/programa-empresario.md;
+           design: docs/specs/design/programa-empresario.md; marca: adr-marca-talita-issei-programa.md.
+           Padrões da analise.html (formulário, botões, contador) com a paleta v4. Nenhum token novo. */
+        .container.container--wide { max-width: 1120px; }
+        html { scroll-behavior: smooth; }
+        main section { padding: clamp(64px, 9vh, 104px) 0; }
+        main .hero { padding-top: clamp(40px, 6vh, 72px); }
+
+        h1, h2, h3, .num { letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+        main h1 { font-size: clamp(2.25rem, 4.6vw, 3.5rem); line-height: 1.08; margin-bottom: 24px; text-wrap: pretty; }
+        main h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.15; margin-bottom: 16px; text-wrap: balance; }
+        main h3 { font-size: 1.25rem; line-height: 1.3; margin-bottom: 10px; }
+        em { font-style: italic; color: var(--accent-color); }
+        p { margin-bottom: 1.1rem; font-size: 1.0625rem; color: var(--text-secondary); max-width: 62ch; }
+        p:last-child { margin-bottom: 0; }
+        strong, b { font-weight: 600; color: var(--text-primary); }
+        .apoio { margin-bottom: 0; }
+
+        .eyebrow { display: flex; align-items: center; gap: 10px; text-transform: uppercase; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; color: var(--accent-text); margin-bottom: 16px; }
+        .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+        .centro { text-align: center; }
+        .centro .eyebrow { justify-content: center; }
+        .centro p { margin-left: auto; margin-right: auto; }
+
+        .dark { background: var(--ink); color: var(--bg-color); }
+        .dark h2, .dark h3, .dark strong { color: var(--bg-color); }
+        .dark p { color: #d3cdbf; font-weight: 400; }
+        .dark .eyebrow { color: var(--accent-light); }
+        .sand { background: var(--sand); }
+        .claro { background: var(--card-2); }
+
+        /* ── Botões ───────────────────────────────────────────────────────────── */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 16px 28px; background: var(--accent-color); color: #fff; text-decoration: none; font: inherit; font-size: 1rem; font-weight: 600; line-height: 1.3; border-radius: 999px; border: 1px solid var(--accent-color); cursor: pointer; transition: background-color 0.25s, border-color 0.25s; }
+        .btn::after { content: "→"; font-size: 1.15rem; line-height: 1; }
+        .btn:hover, .btn:focus-visible { background: var(--accent-text); border-color: var(--accent-text); color: #fff; }
+        .btn-escuro { background: var(--ink); border-color: var(--ink); }
+        .btn:focus-visible, .apply-link:focus-visible, summary:focus-visible { outline: 3px solid var(--accent-light); outline-offset: 3px; }
+        .btn[disabled] { opacity: 0.7; cursor: progress; }
+
+        /* ── Topo ─────────────────────────────────────────────────────────────── */
+        header { padding: 16px 0; border-bottom: 1px solid #e3dccc; }
+        nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+        .marca { font-family: var(--font-playfair); font-size: 1.25rem; font-weight: 500; color: var(--text-primary); margin: 0; }
+        .marca span { color: var(--accent-color); }
+        .apply-link { display: inline-block; padding: 10px 18px; border-radius: 999px; background: var(--accent-color); color: #fff; font-size: 0.875rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+        .apply-link:hover { background: var(--accent-text); }
+
+        /* ── Hero ─────────────────────────────────────────────────────────────── */
+        .hero-grid { display: grid; gap: 40px; align-items: center; }
+        .hero .lead { font-size: 1.125rem; line-height: 1.65; max-width: 48ch; }
+        .hero-cta { margin-top: 28px; }
+        .micro { font-size: 0.875rem; margin-top: 14px; }
+        .foto { margin: 0; }
+        .foto img { display: block; width: 100%; height: auto; border-radius: 16px; }
+        .hero .foto { max-width: 480px; justify-self: center; width: 100%; }
+
+        /* ── Para quem ────────────────────────────────────────────────────────── */
+        .cartoes-2 { display: grid; gap: 20px; margin-top: 32px; }
+        .cartao { padding: 28px; border-radius: 18px; background: var(--sand); }
+        .cartao.dark { background: var(--ink); }
+        .cartao ul { list-style: none; display: grid; gap: 14px; margin-top: 16px; }
+        .cartao li { position: relative; padding-left: 32px; font-size: 1rem; line-height: 1.5; color: var(--text-secondary); }
+        .cartao.dark li { color: #d3cdbf; }
+        .cartao li::before { position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 0.75rem; font-weight: 700; }
+        .cartao.sim li::before { content: "✓"; background: var(--accent-color); color: #fff; }
+        .cartao.dark li::before { content: "×"; color: var(--accent-light); font-size: 1rem; }
+
+        /* ── Dores ────────────────────────────────────────────────────────────── */
+        .dores { list-style: none; display: grid; gap: 12px; margin-top: 32px; }
+        .dor { display: flex; align-items: flex-start; gap: 14px; height: 100%; padding: 16px 18px; background: var(--card); border: 1px solid #e3dccc; border-radius: 12px; cursor: pointer; font-size: 1rem; line-height: 1.5; color: var(--text-primary); transition: border-color 0.2s; }
+        .dor:hover { border-color: var(--accent-color); }
+        .dor input { appearance: none; flex: none; width: 22px; height: 22px; margin-top: 1px; border: 1.5px solid #8a8276; border-radius: 6px; background: #fff; display: grid; place-content: center; cursor: pointer; }
+        .dor input::after { content: "✓"; color: #fff; font-size: 0.85rem; line-height: 1; transform: scale(0); transition: transform 0.15s; }
+        .dor input:checked { background: var(--accent-color); border-color: var(--accent-color); }
+        .dor input:checked::after { transform: scale(1); }
+        .dor:has(input:checked) { border-color: var(--accent-color); box-shadow: 0 0 0 1px var(--accent-color); }
+        .dor:has(input:focus-visible) { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+        .contador { display: grid; gap: 20px; align-items: center; margin-top: 16px; padding: 24px 28px; border-radius: 14px; background: var(--card); border: 1px solid #e3dccc; }
+        .contador .contador-n { font-family: var(--font-playfair); font-size: 2.5rem; line-height: 1; color: var(--text-primary); margin: 0; white-space: nowrap; }
+        .contador-n b { font-weight: 500; color: var(--accent-color); }
+        .contador p { font-size: 0.9375rem; }
+
+        /* ── Seis meses ───────────────────────────────────────────────────────── */
+        .antes-depois { display: grid; gap: 16px; align-items: stretch; margin-top: 36px; }
+        .antes-depois .cartao { background: var(--card); border: 1px solid #e3dccc; }
+        .antes-depois .cartao.dark { background: var(--ink); border-color: var(--ink); }
+        .antes-depois h3 { font-family: var(--font-inter); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-secondary); }
+        .antes-depois .dark h3 { color: var(--accent-light); }
+        .frases { list-style: none; display: grid; margin-top: 8px; }
+        .frases li { padding: 14px 0; border-top: 1px solid #e3dccc; font-size: 1rem; line-height: 1.5; color: var(--text-secondary); }
+        .frases li:first-child { border-top: 0; }
+        .dark .frases li { border-color: #3a362f; color: var(--bg-color); font-family: var(--font-playfair); font-size: 1.125rem; }
+        .seta { align-self: center; justify-self: center; color: var(--accent-color); font-size: 1.5rem; transform: rotate(90deg); }
+
+        /* ── Talita ───────────────────────────────────────────────────────────── */
+        .talita-grid { display: grid; gap: 40px; align-items: center; }
+        .cargo { font-size: 1rem; color: var(--text-secondary); margin-bottom: 20px; }
+        .numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+        .numeros div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+        .numeros dd { margin: 0 0 6px; font-family: var(--font-playfair); font-size: 2rem; line-height: 1; color: var(--accent-color); }
+        .numeros dt { font-size: 0.8125rem; line-height: 1.4; color: var(--text-secondary); }
+        .talita-grid .foto { max-width: 400px; width: 100%; justify-self: center; }
+
+        /* ── Método ───────────────────────────────────────────────────────────── */
+        .pilares { list-style: none; display: grid; gap: 20px; margin-top: 36px; }
+        .pilar { position: relative; padding-top: 34px; }
+        .pilar::before { content: ""; position: absolute; left: 0; top: 0; width: 16px; height: 16px; border: 2px solid var(--accent-light); border-radius: 50%; }
+        .pilar::after { content: ""; position: absolute; left: 22px; right: -20px; top: 8px; height: 1px; background: #5a3a28; }
+        .pilar:last-child::after { right: 0; }
+        .quando { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-light); margin-bottom: 12px; }
+        .pilar-card { padding: 24px; border-radius: 14px; background: #1f1d1a; }
+        .pilar-card .rotulo { font-family: var(--font-playfair); font-style: italic; font-size: 0.9375rem; color: #a9a294; margin-bottom: 4px; }
+        .pilar-card h3 { font-size: 1.375rem; margin-bottom: 12px; }
+        .pilar-card .promessa { font-family: var(--font-playfair); font-style: italic; color: var(--bg-color); font-size: 1rem; }
+        .pilar-card p { font-size: 0.9375rem; }
+
+        /* ── Como funciona ────────────────────────────────────────────────────── */
+        .etapas { list-style: none; display: grid; gap: 16px; margin-top: 36px; }
+        .etapa { padding: 24px; border-radius: 14px; background: var(--card-2); }
+        .etapa svg { display: block; width: 36px; height: 36px; padding: 8px; border-radius: 8px; background: #f6e4d8; color: var(--accent-text); margin-bottom: 16px; }
+        .etapa h3 { font-size: 1.125rem; }
+        .etapa p { font-size: 0.9375rem; }
+        .frase-cta { display: grid; gap: 20px; align-items: center; margin-top: 36px; }
+        .frase-cta p { font-family: var(--font-playfair); font-style: italic; font-size: 1.375rem; line-height: 1.35; color: var(--text-primary); margin: 0; }
+
+        /* ── Começar (formulário) ─────────────────────────────────────────────── */
+        .comecar-grid { display: grid; gap: 40px; align-items: start; }
+        .selos { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 28px; }
+        .selos li { padding: 6px 14px; border-radius: 999px; background: var(--sand); font-size: 0.8125rem; font-weight: 500; color: var(--text-primary); }
+        .passos { list-style: none; display: grid; gap: 16px; counter-reset: p; }
+        .passos li { counter-increment: p; display: grid; grid-template-columns: 32px 1fr; gap: 12px; font-size: 1rem; line-height: 1.55; color: var(--text-secondary); }
+        .passos li::before { content: counter(p); width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--accent-color); color: var(--accent-text); display: grid; place-items: center; font-size: 0.875rem; font-weight: 600; }
+        .form-card { background: var(--card); border: 1px solid #e3dccc; border-radius: 18px; padding: 28px; box-shadow: 0 12px 32px rgba(19, 18, 16, 0.06); min-width: 0; }
+        .form-card form { display: grid; gap: 18px; }
+        .linha { display: grid; gap: 18px; }
+        .campo { display: grid; gap: 8px; min-width: 0; }
+        .campo > label { font-size: 0.9375rem; font-weight: 500; color: var(--text-primary); line-height: 1.4; }
+        .campo .opcional { font-weight: 400; color: var(--text-secondary); }
+        .campo input, .campo select, .campo textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--text-primary); background: var(--card-2); border: 1.5px solid #d6cdbc; border-radius: 10px; padding: 12px 14px; line-height: 1.4; }
+        .campo select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #555 50%), linear-gradient(135deg, #555 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
+        .campo textarea { resize: vertical; min-height: 96px; }
+        .campo input:focus-visible, .campo select:focus-visible, .campo textarea:focus-visible { outline: 3px solid var(--accent-light); outline-offset: 1px; border-color: var(--accent-color); }
+        .campo ::placeholder { color: #6f685c; }
+        .campo.erro input, .campo.erro select, .campo.erro textarea { border-color: #b3261e; }
+        .campo-erro { margin: 0; font-size: 0.875rem; font-weight: 500; color: #b3261e; }
+        .btn-form { width: 100%; }
+        .leg { font-size: 0.8125rem; line-height: 1.5; margin: 0; max-width: none; }
+        .leg a { color: inherit; text-decoration: underline; }
+        .form-falha { margin: 0; padding: 12px 14px; border-radius: 10px; background: #fbe9e7; color: #8c1d18; font-size: 0.9375rem; max-width: none; }
+        .tela h3 { font-size: 1.5rem; }
+        .tela h3:focus { outline: none; }
+        .tela .agendador { margin-top: 20px; }
+
+        /* ── FAQ ──────────────────────────────────────────────────────────────── */
+        .aeo { border-top: 0; }
+        .aeo .aeo-tldr { margin: 0 auto 28px; max-width: 760px; }
+        .aeo .aeo-tldr::after { display: none; }
+        .aeo .aeo-tldr p { max-width: none; }
+        .aeo .aeo-faq { max-width: 760px; margin: 0 auto; text-align: left; }
+        .aeo .aeo-faq details { background: transparent; border: 0; border-bottom: 1px solid #ddd3bf; border-radius: 0; padding: 0; margin: 0; }
+        .aeo .aeo-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 4px; font-weight: 500; line-height: 1.4; color: var(--text-primary); }
+        .aeo .aeo-faq summary::after { content: "+"; float: none; flex: none; color: var(--accent-text); font-size: 1.5rem; line-height: 1; }
+        .aeo .aeo-faq details[open] summary::after { content: "−"; }
+        .aeo .aeo-faq details p { margin: 0; padding: 0 4px 18px; }
+
+        /* ── Fechamento e rodapé ──────────────────────────────────────────────── */
+        .fechamento h2 { font-size: clamp(2rem, 4vw, 3rem); max-width: 20ch; margin: 0 auto 20px; }
+        .fechamento .btn { margin-top: 8px; }
+        footer { padding: 32px 0; background: var(--ink); border-top: 1px solid #2c2923; font-size: 0.8125rem; color: #bdb6a6; }
+        footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
+        footer p { color: inherit; font-size: inherit; margin: 0; max-width: none; }
+        footer .nome { font-family: var(--font-playfair); font-size: 1.125rem; color: var(--bg-color); }
+
+        /* ── Barra fixa no celular ────────────────────────────────────────────── */
+        .cta-fixa { display: none; }
+        @media (max-width: 767px) {
+            .cta-fixa { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 12px 16px; background: var(--ink); border-top: 1px solid #2c2923; }
+            .cta-fixa[hidden] { display: none; }
+            .cta-fixa .btn { display: flex; width: 100%; }
+            body { padding-bottom: 88px; }
+        }
+        @media (max-width: 480px) {
+            .form-card { padding: 20px; }
+            .btn { width: 100%; }
+            nav .apply-link { padding: 8px 14px; }
+        }
+
+        @media (min-width: 640px) {
+            .linha { grid-template-columns: 1fr 1fr; }
+        }
+        @media (min-width: 768px) {
+            .dores { grid-template-columns: 1fr 1fr; }
+            .contador { grid-template-columns: auto 1fr auto; }
+            .etapas { grid-template-columns: repeat(2, 1fr); }
+            .frase-cta { grid-template-columns: 1fr auto; }
+        }
+        @media (min-width: 900px) {
+            .hero-grid { grid-template-columns: 1.1fr 0.9fr; gap: 64px; }
+            .cartoes-2 { grid-template-columns: 1fr 1fr; }
+            .antes-depois { grid-template-columns: 1fr auto 1fr; }
+            .seta { transform: none; }
+            .talita-grid { grid-template-columns: 7fr 5fr; gap: 64px; }
+            .pilares { grid-template-columns: repeat(3, 1fr); }
+            .etapas { grid-template-columns: repeat(4, 1fr); }
+            .comecar-grid { grid-template-columns: 1fr 1fr; gap: 64px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            * { transition: none !important; }
+        }
+    </style>
+</head>
+
+<body>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1469019395044653&ev=PageView&noscript=1"
+    /></noscript>
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo principal</a>
+
+    <header>
+        <div class="container container--wide">
+            <nav aria-label="Topo">
+                <p class="marca">Talita Issei<span>.</span></p>
+                <a href="#comecar" class="apply-link">Quero começar</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="conteudo">
+        <section class="hero">
+            <div class="container container--wide hero-grid">
+                <div>
+                    <p class="eyebrow">Para empresas de 3 a 20 funcionários</p>
+                    <h1>A sua empresa funcionando <em>sem depender de você para tudo.</em></h1>
+                    <p class="lead">Seis meses para você parar de conferir tudo o que sai, conseguir se ausentar sem levar o notebook e crescer sabendo que o time dá conta de entregar.</p>
+                    <p class="hero-cta"><a href="#comecar" class="btn">Quero a minha empresa sem depender de mim</a></p>
+                    <p class="micro">O primeiro passo é uma conversa de 45 minutos em que eu analiso a sua empresa.</p>
+                </div>
+                <figure class="foto">
+                    <picture>
+                        <source type="image/avif" srcset="/assets/programa-empresario/talita-mesa-560.avif 560w, /assets/programa-empresario/talita-mesa-900.avif 900w" sizes="(min-width: 900px) 480px, 100vw">
+                        <source type="image/webp" srcset="/assets/programa-empresario/talita-mesa-560.webp 560w, /assets/programa-empresario/talita-mesa-900.webp 900w" sizes="(min-width: 900px) 480px, 100vw">
+                        <img src="/assets/programa-empresario/talita-mesa-900.jpg" width="900" height="1000" fetchpriority="high"
+                            alt="Talita Issei, de camisa branca, sorrindo, sentada à mesa de trabalho com um notebook, diante de uma estante de livros.">
+                    </picture>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Logos (layout, seção 3): fora até chegarem os SVGs e o ok de uso das marcas (spec §9 item 2). -->
+
+        <section id="para-quem" class="claro">
+            <div class="container container--wide">
+                <p class="eyebrow">Para quem é</p>
+                <h2>Para quem é o programa</h2>
+                <p class="apoio">Para empresas de 3 a 20 funcionários que cresceram em volume, mas continuam dependendo dos sócios para quase tudo funcionar.</p>
+                <div class="cartoes-2">
+                    <article class="cartao sim">
+                        <h3>É para você se</h3>
+                        <ul>
+                            <li>Você é sócio ou sócia de uma empresa com <strong>3 a 20 funcionários</strong>.</li>
+                            <li>Sente que <strong>tudo passa pela sua mão</strong> antes de chegar ao cliente.</li>
+                            <li>O time cresceu, os custos subiram e <strong>o lucro não acompanhou</strong>.</li>
+                            <li>Já pagou uma ferramenta de gestão e <strong>os pedidos continuam chegando pelo WhatsApp</strong>.</li>
+                            <li>Quer <strong>crescer sem contratar no mesmo ritmo</strong>.</li>
+                        </ul>
+                    </article>
+                    <article class="cartao dark">
+                        <h3>Não é para você se</h3>
+                        <ul>
+                            <li>Ainda não tem equipe.</li>
+                            <li>Procura ajuda para vender mais. O trabalho aqui é na operação e no time.</li>
+                            <li>Não tem disponibilidade para as sessões e para o time dedicar algumas horas por semana.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="dores" class="sand">
+            <div class="container container--wide">
+                <p class="eyebrow">O que trava hoje</p>
+                <h2>Talvez você se reconheça</h2>
+                <p class="apoio">Marque o que se parece com a sua semana.</p>
+                <ul class="dores">
+                    <li><label class="dor"><input type="checkbox"><span>Tudo o que o time produz passa pela sua mão antes de ir para o cliente.</span></label></li>
+                    <li><label class="dor"><input type="checkbox"><span>Você explica a mesma coisa pela vigésima vez, para a mesma pessoa.</span></label></li>
+                    <li><label class="dor"><input type="checkbox"><span>O time te chama no WhatsApp para decidir o que poderia resolver sozinho.</span></label></li>
+                    <li><label class="dor"><input type="checkbox"><span>A ferramenta de gestão é paga todo mês, e os pedidos continuam chegando pelo WhatsApp.</span></label></li>
+                    <li><label class="dor"><input type="checkbox"><span>Você decide pela sua percepção, porque não tem os números do que acontece na operação.</span></label></li>
+                    <li><label class="dor"><input type="checkbox"><span>Quando você passa um dia fora, o trabalho para esperando você voltar.</span></label></li>
+                </ul>
+                <div class="contador">
+                    <p class="contador-n" aria-live="polite"><b id="dores-n">0</b> de 6</p>
+                    <p>Cada frase marcada é um lugar onde você paga o time e ainda faz parte do trabalho junto. Mais seis meses assim é contratar mais gente e continuar sendo o ponto por onde tudo passa.</p>
+                    <a href="#comecar" class="btn btn-escuro">Quero parar de ser o ponto por onde tudo passa</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="seis-meses" class="claro">
+            <div class="container container--wide">
+                <div class="centro">
+                    <p class="eyebrow">Onde você chega</p>
+                    <h2>Daqui a <em>seis meses.</em></h2>
+                    <p class="apoio">O que muda na sua semana quando a empresa deixa de depender de você para tudo.</p>
+                </div>
+                <div class="antes-depois">
+                    <article class="cartao">
+                        <h3>Hoje</h3>
+                        <ul class="frases">
+                            <li>Quando você passa um dia fora, o trabalho para esperando você voltar.</li>
+                            <li>Tudo o que o time produz passa pela sua mão antes de ir para o cliente.</li>
+                            <li>Você não enxerga o que acontece em cada área e decide sem os números da operação.</li>
+                        </ul>
+                    </article>
+                    <span class="seta" aria-hidden="true">→</span>
+                    <article class="cartao dark">
+                        <h3>Daqui a seis meses</h3>
+                        <ul class="frases">
+                            <li>Você passa uma semana fora e a empresa continua entregando.</li>
+                            <li>O que o time faz chega ao cliente sem passar pela sua conferência.</li>
+                            <li>Você acompanha cada área pelos indicadores e decide com segurança.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="talita">
+            <div class="container container--wide talita-grid">
+                <div>
+                    <p class="eyebrow">Quem conduz o programa</p>
+                    <h2>Eu sou a <em>Talita Issei.</em></h2>
+                    <p class="cargo">Consultora de processos, indicadores e liderança</p>
+                    <p>Liderei equipes em grandes empresas, geri carteiras de grandes clientes e reportei indicadores diretamente a diretores e sócios. Hoje, levo essa estrutura para empresas de serviço.</p>
+                    <dl class="numeros">
+                        <div><dt>anos de carreira em multinacionais</dt><dd class="num">15+</dd></div>
+                        <div><dt>anos liderando equipes e projetos</dt><dd class="num">8+</dd></div>
+                        <div><dt>anos como consultora e mentora</dt><dd class="num">5+</dd></div>
+                    </dl>
+                </div>
+                <figure class="foto">
+                    <picture>
+                        <source type="image/avif" srcset="/assets/programa-empresario/talita-retrato-480.avif 480w, /assets/programa-empresario/talita-retrato-800.avif 800w" sizes="(min-width: 900px) 400px, 100vw">
+                        <source type="image/webp" srcset="/assets/programa-empresario/talita-retrato-480.webp 480w, /assets/programa-empresario/talita-retrato-800.webp 800w" sizes="(min-width: 900px) 400px, 100vw">
+                        <img src="/assets/programa-empresario/talita-retrato-800.jpg" width="800" height="1200" loading="lazy"
+                            alt="Talita Issei, de blusa branca e calça bege, sorrindo, com as mãos juntas.">
+                    </picture>
+                </figure>
+            </div>
+        </section>
+
+        <section id="metodo" class="dark">
+            <div class="container container--wide">
+                <p class="eyebrow">O método</p>
+                <h2>Três pilares em seis meses</h2>
+                <ol class="pilares">
+                    <li class="pilar">
+                        <span class="quando">Primeiros 30 dias</span>
+                        <div class="pilar-card">
+                            <p class="rotulo">Pilar 1</p>
+                            <h3>Menos retrabalho</h3>
+                            <p class="promessa">Você sabe onde perde dinheiro, e os processos que mais geram prejuízo saem estruturados.</p>
+                            <p>Eu cruzo a visão dos sócios com a do time para encontrar onde o trabalho trava e organizo primeiro o que mais custa.</p>
+                        </div>
+                    </li>
+                    <li class="pilar">
+                        <span class="quando">30 a 90 dias</span>
+                        <div class="pilar-card">
+                            <p class="rotulo">Pilar 2</p>
+                            <h3>Menos dependência</h3>
+                            <p class="promessa">O time resolve sozinho o que hoje espera por você.</p>
+                            <p>O que é decisão do time para de chegar no seu WhatsApp, e você sabe como cada área está sem precisar perguntar.</p>
+                        </div>
+                    </li>
+                    <li class="pilar">
+                        <span class="quando">90 a 180 dias</span>
+                        <div class="pilar-card">
+                            <p class="rotulo">Pilar 3</p>
+                            <h3>Mais controle</h3>
+                            <p class="promessa">Mais tempo para o que só você sabe fazer, com o controle do que acontece.</p>
+                            <p>Eu acompanho a implantação área por área, até o novo jeito de trabalhar virar rotina da empresa.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="como-funciona" class="sand">
+            <div class="container container--wide">
+                <p class="eyebrow">Como funciona</p>
+                <h2>Como funciona o acompanhamento</h2>
+                <ul class="etapas">
+                    <li class="etapa">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 4.8a3.2 3.2 0 0 1 0 6.4M18 14.8c1.8.7 3 2.6 3 5.2"/></svg>
+                        <h3>Diagnóstico com sócios e time</h3>
+                        <p>Eu escuto você e escuto o seu time, separadamente. Onde as duas versões não batem, é ali que a operação trava.</p>
+                    </li>
+                    <li class="etapa">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+                        <h3>Sessões com os sócios</h3>
+                        <p>Quinzenais nos três primeiros meses e mensais nos três últimos, sempre com os próximos passos definidos.</p>
+                    </li>
+                    <li class="etapa">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8z"/></svg>
+                        <h3>Acompanhamento semanal</h3>
+                        <p>Pelo WhatsApp, durante as 26 semanas, para validar as decisões entre as sessões.</p>
+                    </li>
+                    <li class="etapa">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                        <h3>Validação de cada etapa</h3>
+                        <p>O time constrói os processos, as funções e os indicadores, e eu reviso cada entrega até funcionar na prática.</p>
+                    </li>
+                </ul>
+                <div class="frase-cta">
+                    <p>O seu time constrói, e eu direciono e valido cada passo.</p>
+                    <a href="#comecar" class="btn">Quero o meu time resolvendo sem mim</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="comecar">
+            <div class="container container--wide comecar-grid">
+                <div>
+                    <p class="eyebrow">Como entrar no programa</p>
+                    <h2>Antes de começar, <em>eu analiso a sua empresa</em></h2>
+                    <ul class="selos">
+                        <li>45 minutos</li>
+                        <li>Online</li>
+                        <li>Com a Talita</li>
+                        <li>Sem custo</li>
+                    </ul>
+                    <ol class="passos">
+                        <li><span><b>Você responde</b> algumas perguntas rápidas sobre você e a sua empresa.</span></li>
+                        <li><span><b>Escolhe o melhor horário</b> na agenda, logo na tela seguinte.</span></li>
+                        <li><span><b>Na conversa, eu analiso</b> como a operação funciona hoje, onde ela depende de você e se o acompanhamento faz sentido para o momento da sua empresa. Se fizer, apresento como vamos trabalhar juntos.</span></li>
+                    </ol>
+                </div>
+                <div class="form-card">
+                    <form id="form-oferta" novalidate>
+                        <div class="linha">
+                            <div class="campo">
+                                <label for="f-nome">Seu nome</label>
+                                <input id="f-nome" name="nome_completo" type="text" autocomplete="name" required aria-describedby="err-nome_completo">
+                                <p class="campo-erro" id="err-nome_completo" hidden></p>
+                            </div>
+                            <div class="campo">
+                                <label for="f-whats">Celular com DDD</label>
+                                <input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required aria-describedby="err-whatsapp">
+                                <p class="campo-erro" id="err-whatsapp" hidden></p>
+                            </div>
+                        </div>
+                        <div class="campo">
+                            <label for="f-email">Seu e-mail</label>
+                            <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="err-email">
+                            <p class="campo-erro" id="err-email" hidden></p>
+                        </div>
+                        <div class="linha">
+                            <div class="campo">
+                                <label for="f-fat">Faturamento médio mensal</label>
+                                <select id="f-fat" name="faturamento_mensal" required aria-describedby="err-faturamento_mensal">
+                                    <option value="">Selecione</option>
+                                    <option>Até R$ 30 mil/mês</option>
+                                    <option>R$ 30 mil a R$ 100 mil/mês</option>
+                                    <option>R$ 100 mil a R$ 300 mil/mês</option>
+                                    <option>Acima de R$ 300 mil/mês</option>
+                                </select>
+                                <p class="campo-erro" id="err-faturamento_mensal" hidden></p>
+                            </div>
+                            <div class="campo">
+                                <label for="f-time">Tamanho do time</label>
+                                <select id="f-time" name="tamanho_equipe" required aria-describedby="err-tamanho_equipe">
+                                    <option value="">Selecione</option>
+                                    <option>Menos de 3 funcionários</option>
+                                    <option>3 a 10 funcionários</option>
+                                    <option>11 a 20 funcionários</option>
+                                    <option>Mais de 20 funcionários</option>
+                                </select>
+                                <p class="campo-erro" id="err-tamanho_equipe" hidden></p>
+                            </div>
+                        </div>
+                        <div class="campo">
+                            <label for="f-seg">Segmento da empresa</label>
+                            <select id="f-seg" name="modelo_negocio" required aria-describedby="err-modelo_negocio">
+                                <option value="">Selecione</option>
+                                <option>Agência / Assessoria</option>
+                                <option>Consultoria / Mentoria</option>
+                                <option>Prestação de Serviços B2B</option>
+                                <option>Prestação de Serviços B2C</option>
+                                <option>Outro</option>
+                            </select>
+                            <p class="campo-erro" id="err-modelo_negocio" hidden></p>
+                        </div>
+                        <div class="campo">
+                            <label for="f-incomoda">O que mais te incomoda hoje na gestão do seu time? <span class="opcional">(opcional)</span></label>
+                            <textarea id="f-incomoda" name="maior_problema_gestao_outro" rows="3" placeholder="Ex.: tudo passa por mim antes de ir para o cliente..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-form">Enviar respostas</button>
+                        <p class="form-falha" id="f-falha" role="alert" hidden>Não foi possível enviar a sua aplicação. Verifique a sua conexão e tente de novo.</p>
+                        <p class="leg">Seus dados são usados só para entrar em contato sobre o programa, conforme a <a href="/privacidade" target="_blank" rel="noopener">LGPD</a>. Nada de spam.</p>
+                    </form>
+
+                    <!-- Telas pós-envio (spec §5): quem escolhe é o CRM, pelo /link. -->
+                    <div class="tela" id="tela-agenda" hidden>
+                        <h3 data-tela-titulo tabindex="-1">A sua empresa tem o perfil que o programa atende</h3>
+                        <p>Escolha o horário da nossa conversa, <span data-primeiro-nome></span>. São 45 minutos, online e sem custo, em que eu analiso a sua operação e mostro o que precisa ser ajustado primeiro.</p>
+                        <p class="ag-sr" data-ag-titulo tabindex="-1"></p>
+                        <p class="ag-sr" data-ag-anuncio role="status" aria-live="polite"></p>
+                        <div class="agendador" id="agendador"></div>
+                    </div>
+                    <div class="tela" id="tela-analise" hidden>
+                        <h3 data-tela-titulo tabindex="-1">Recebemos as suas respostas</h3>
+                        <p>Obrigada pelo interesse, <span data-primeiro-nome></span>. Vou analisar o momento da sua empresa com atenção e, se o perfil for aprovado, entro em contato pelo WhatsApp.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AEO-BODY:START -->
+        <!-- O bloco AEO é a seção de dúvidas (spec §3.1; exceção de posição em HARNESS_AEO §B3).
+             O .aeo-tldr é montado só com frases literais da página. -->
+        <section id="duvidas" class="aeo claro centro" aria-label="Resumo e perguntas frequentes">
+            <div class="container container--wide">
+                <p class="eyebrow">Dúvidas</p>
+                <h2>Perguntas frequentes</h2>
+                <div class="aeo-tldr">
+                    <p>Para empresas de 3 a 20 funcionários que cresceram em volume, mas continuam dependendo dos sócios para quase tudo funcionar. Seis meses para você parar de conferir tudo o que sai, conseguir se ausentar sem levar o notebook e crescer sabendo que o time dá conta de entregar. O primeiro passo é uma conversa de 45 minutos em que eu analiso a sua empresa.</p>
+                </div>
+                <div class="aeo-faq">
+                    <details>
+                        <summary>Isso é consultoria de vendas?</summary>
+                        <p>Não. Eu não mexo no seu comercial. Eu olho como o trabalho é feito, conferido e decidido dentro da empresa, porque é ali que o dinheiro que entra se perde.</p>
+                    </details>
+                    <details>
+                        <summary>Quem faz o trabalho, você ou o meu time?</summary>
+                        <p>O seu time constrói, porque é ele quem vai usar o processo no dia a dia. Eu faço o diagnóstico, organizo o que o time descreve, oriento cada etapa e valido o que foi feito.</p>
+                    </details>
+                    <details>
+                        <summary>O meu time vai ter que parar para isso?</summary>
+                        <p>Não. O time dedica algumas horas por semana para descrever as atividades e configurar os processos, sem parar a operação.</p>
+                    </details>
+                    <details>
+                        <summary>Preciso de uma ferramenta específica?</summary>
+                        <p>Não. O trabalho é feito com as ferramentas que a sua empresa já usa no dia a dia. Se ainda não usam nenhuma, isso entra na análise do primeiro mês.</p>
+                    </details>
+                    <details>
+                        <summary>As sessões são online?</summary>
+                        <p>Sim. A conversa inicial e todas as sessões do acompanhamento são online.</p>
+                    </details>
+                    <details>
+                        <summary>Qual é o investimento?</summary>
+                        <p>Os valores e as condições são apresentados na nossa conversa, depois que eu analisar a sua empresa e entendermos se o acompanhamento faz sentido para o seu momento.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <!-- AEO-BODY:END -->
+
+        <section class="dark fechamento centro">
+            <div class="container container--wide">
+                <p class="eyebrow">Próximo passo</p>
+                <h2>O primeiro passo para a sua empresa <em>deixar de depender de você.</em></h2>
+                <p>Em uma conversa individual, eu analiso onde a sua empresa depende de você hoje e se o acompanhamento faz sentido para o seu momento.</p>
+                <p><a href="#comecar" class="btn">Quero começar o acompanhamento</a></p>
+                <p class="micro">O primeiro passo é uma conversa de 45 minutos, online, com a Talita.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container container--wide">
+            <div>
+                <p class="nome">Talita Issei</p>
+                <p>Consultora de processos, indicadores e liderança</p>
+            </div>
+            <p>© 2026 Talita Issei · Programa Boutique Empresarial</p>
+        </div>
+    </footer>
+
+    <div class="cta-fixa" hidden>
+        <a href="#comecar" class="btn">Quero começar</a>
+    </div>
+
+    <script type="application/json" id="oferta-config">
+    {
+        "formulario": "programa",
+        "secao": "comecar",
+        "chaveConfirmado": "be_programa_confirmado",
+        "confirmacao": "/programa-empresario-confirmado",
+        "marcaOutro": { "maior_problema_gestao_outro": "maior_problema_gestao" },
+        "fixos": {
+            "posicao": "",
+            "vinculo": "",
+            "pessoas_lideradas": "",
+            "maior_desafio_gerente": "",
+            "maior_desafio_gerente_outro": "",
+            "objetivo_12m": "",
+            "objetivo_12m_outro": "",
+            "faturamento_gerente": ""
+        }
+    }
+    </script>
+    <script type="module" src="/js/pagina-oferta.js"></script>
+</body>
+
+</html>

@@ -1,18 +1,23 @@
-// Gera public/og-image.jpg (home) ou public/og-analise.jpg 1200×630 — HARNESS_AEO.md §B0, ASSETS_GUIDE.md.
+// Gera as imagens OG 1200×630 — HARNESS_AEO.md §B0, ASSETS_GUIDE.md.
 // Usa o Playwright que já é dependência do projeto: nada de lib de imagem nova
 // para um asset que muda uma vez por rebranding.
 //   node scripts/gen-og.mjs          (home)
 //   node scripts/gen-og.mjs analise  (página /analise)
+//   node scripts/gen-og.mjs programa-empresario | mentoria-gerentes  (páginas da Talita: texto do hero)
 import { chromium } from '@playwright/test';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const analise = process.argv[2] === 'analise';
-const texto = analise
-  ? { titulo: 'O plano para aumentar o faturamento da sua empresa nos próximos 30 dias, <em>com a equipe que você já tem.</em>', tamanho: 62, apoio: 'Análise de Operação e Equipe' }
-  : { titulo: 'Negócios estáveis não<br>nascem do caos.', tamanho: 82, apoio: 'Arquitetura de Negócios para operações que funcionam sem depender do dono.' };
+const PAGINAS = {
+  analise: { titulo: 'O plano para aumentar o faturamento da sua empresa nos próximos 30 dias, <em>com a equipe que você já tem.</em>', tamanho: 62, apoio: 'Análise de Operação e Equipe' },
+  'programa-empresario': { marca: 'Talita Issei', titulo: 'A sua empresa funcionando <em>sem depender de você para tudo.</em>', tamanho: 70, apoio: 'Para empresas de 3 a 20 funcionários' },
+  'mentoria-gerentes': { marca: 'Talita Issei', titulo: 'Gerencie a sua área com segurança e tenha os seus resultados <em>reconhecidos pela diretoria.</em>', tamanho: 62, apoio: 'Mentoria individual para gerentes e líderes' },
+};
+const pagina = process.argv[2];
+const texto = PAGINAS[pagina]
+  ?? { titulo: 'Negócios estáveis não<br>nascem do caos.', tamanho: 82, apoio: 'Arquitetura de Negócios para operações que funcionam sem depender do dono.' };
 
-const out = path.resolve(path.dirname(fileURLToPath(import.meta.url)), analise ? '../public/og-analise.jpg' : '../public/og-image.jpg');
+const out = path.resolve(path.dirname(fileURLToPath(import.meta.url)), PAGINAS[pagina] ? `../public/og-${pagina}.jpg` : '../public/og-image.jpg');
 
 // Paleta e tipografia do STYLE_GUIDE.md — "Silêncio e Elegância".
 const html = `<!doctype html><html lang="pt-br"><head><meta charset="utf-8">
@@ -32,7 +37,7 @@ const html = `<!doctype html><html lang="pt-br"><head><meta charset="utf-8">
   .rule { width: 64px; height: 1px; background: #C5A059; margin: 40px 0 36px; }
   p { font-size: 25px; font-weight: 300; line-height: 1.5; color: #555; max-width: 830px; }
 </style></head><body>
-  <div class="eyebrow">Boutique Empresarial</div>
+  <div class="eyebrow">${texto.marca ?? 'Boutique Empresarial'}</div>
   <h1>${texto.titulo}</h1>
   <div class="rule"></div>
   <p>${texto.apoio}</p>

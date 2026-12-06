@@ -19,6 +19,14 @@ A Boutique Empresarial não é uma consultoria tradicional. Somos arquitetos de 
   - **Propósito**: Página de venda do diagnóstico (R$ 197): o dono responde em 20 minutos pelo celular e descobre o que pode parar de aprovar sem perder o controle do que o time entrega. Resultado completo em até 2 dias úteis, revisado por Talita Issei, com 30 minutos de conversa incluídos e garantia de 7 dias. Companion: [diagnostico.md](https://boutiqueempresarial.com.br/diagnostico.md).
   - **Público-Alvo**: Donos de empresa de serviço que já têm time.
 
+- [Programa Empresário](https://boutiqueempresarial.com.br/programa-empresario)
+  - **Propósito**: Página do programa de acompanhamento de seis meses conduzido por Talita Issei, com o formulário na própria página. O primeiro passo é uma conversa de 45 minutos, online e sem custo. Companion: [programa-empresario.md](https://boutiqueempresarial.com.br/programa-empresario.md).
+  - **Público-Alvo**: Empresas de 3 a 20 funcionários que continuam dependendo dos sócios para quase tudo funcionar.
+
+- [Mentoria de Gestão Executiva](https://boutiqueempresarial.com.br/mentoria-gerentes)
+  - **Propósito**: Página da mentoria individual de seis meses para gerentes e líderes, com a aplicação na própria página. Com o perfil aprovado, uma conversa de 45 minutos, sem custo. Companion: [mentoria-gerentes.md](https://boutiqueempresarial.com.br/mentoria-gerentes.md).
+  - **Público-Alvo**: Gerentes, coordenadores e líderes, CLT ou PJ, com uma equipe sob a sua gestão.
+
 - [Política de Privacidade](https://boutiqueempresarial.com.br/privacidade.html)
   - **Propósito**: Detalhar a governança de dados, conformidade com LGPD e diretrizes da Meta Platforms (Ads e Pixel).
   - **Destaque**: Instruções claras de exclusão de dados (Data Deletion Callback) para usuários.

@@ -185,6 +185,10 @@ exibe a seção “Perguntas e Respostas”; por isso, também não declara `FAQ
 Essa exceção não dispensa os demais nós JSON-LD exigidos em §B2.
 `diagnostico.html` (LP com checkout) tem a mesma exceção: a copy é literal e o bloco exigiria
 texto que não está nela — `pages/diagnostico.md` §5.
+`programa-empresario.html` e `mentoria-gerentes.html` (páginas de oferta da Talita) têm FAQ próprio:
+o bloco AEO **é** a seção "Dúvidas", com `.aeo-tldr` montado só com frases literais da página, e
+fica antes do fechamento escuro, não imediatamente antes do `<footer>` (exceção de posição;
+`pages/programa-empresario.md` §3.1 e `pages/mentoria-gerentes.md` §3.1).
 
 Nas demais páginas, o bloco é:
 

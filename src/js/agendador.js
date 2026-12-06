@@ -66,6 +66,7 @@ let repetir = null; // função do botão "Tentar novamente"
 let host = null;
 let tokenDado = null;
 let semFoco = false;
+let aoConfirmarCb = null; // opcional: páginas de oferta navegam para a confirmação com vídeo
 
 // ── Token ──────────────────────────────────────────────────────────────────
 function lerToken() {
@@ -320,7 +321,21 @@ async function executar(acao, inicio) {
       return carregar({ aviso: TEXTO.cancelado });
     }
     estado.atual = { ...res.data, pode_alterar: true };
-    return desenharConfirmado();
+    desenharConfirmado();
+    // Só a reserva nova chama a página (remarcar fica na tela de hoje). Falha no callback não
+    // desfaz a reserva: a tela "confirmado" já está desenhada.
+    if (acao === 'reservar' && aoConfirmarCb) {
+      try {
+        aoConfirmarCb({
+          primeiroNome: estado.dados?.primeiro_nome || '',
+          inicio: estado.atual.inicio,
+          fuso: estado.dados?.fuso || 'America/Sao_Paulo',
+          quando: quando(estado.atual.inicio, estado.dados?.fuso || 'America/Sao_Paulo'),
+          meetUrl: meetSeguro(estado.atual.meet_url) || '',
+        });
+      } catch (e) { /* fica na tela confirmado */ }
+    }
+    return undefined;
   }
 
   if (acao === 'sem-horario') return mostrarErro(classificar(res), () => executar('sem-horario'));
@@ -375,9 +390,12 @@ async function cancelar() {
  * [data-ag-titulo] (foco e título de cada estado) e um [data-ag-anuncio] (região aria-live).
  * `token`: link pessoal já em mãos (obrigada); sem ele, vem do fragmento capturado no <head>
  * de agendar.html. `embutido`: o foco só se move depois do primeiro gesto do visitante.
+ * `aoConfirmar` (opcional): chamado depois de uma reserva nova com { primeiroNome, inicio, fuso,
+ * quando (data e hora já formatadas), meetUrl }; as páginas de oferta usam para ir à confirmação. Sem ele, nada muda.
  */
-export function iniciarAgendador({ alvo, token = null, embutido = false }) {
+export function iniciarAgendador({ alvo, token = null, embutido = false, aoConfirmar = null }) {
   host = alvo;
+  aoConfirmarCb = typeof aoConfirmar === 'function' ? aoConfirmar : null;
   tokenDado = token;
   semFoco = embutido;
   host.innerHTML = marcacao;

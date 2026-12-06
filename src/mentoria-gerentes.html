@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Facebook Domain Verification -->
+    <meta name="facebook-domain-verification" content="mwj9leq8r1nzwxtlmfc5ntempn8wst" />
+
+    <!-- Consent Mode v2 (padrão negado) — precede Pixel e GA4 de propósito: um
+         módulo é adiado e chegaria tarde. Interface em /js/cookie-consent.js;
+         contrato em docs/specs/design/cookie-consent.md -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        (function () {
+            var cat = null;
+            try {
+                var raw = JSON.parse(localStorage.getItem("be_consent") || "null");
+                if (raw && raw.v === 1) cat = raw.cat;
+            } catch (e) { /* modo privado: trata como quem ainda não decidiu */ }
+            window.__ccMarketing = !!(cat && cat.marketing);
+            gtag("consent", "default", {
+                ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+                analytics_storage: "denied", functionality_storage: "granted",
+                security_storage: "granted", wait_for_update: 500
+            });
+            if (cat) {
+                var s = function (on) { return on ? "granted" : "denied"; };
+                gtag("consent", "update", {
+                    ad_storage: s(cat.marketing), ad_user_data: s(cat.marketing),
+                    ad_personalization: s(cat.marketing), analytics_storage: s(cat.analytics)
+                });
+            }
+        })();
+    </script>
+    <script type="module" src="/js/cookie-consent.js"></script>
+    <script type="module" src="/js/attribution.js"></script>
+    <!-- Meta Pixel Code 2026 Implementation -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    var go=function(){s.parentNode.insertBefore(t,s)};
+    f.addEventListener('load',function(){'requestIdleCallback' in f?f.requestIdleCallback(go):setTimeout(go,1)})}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+
+    // Previne disparos fantasmas de rotas virtuais (Padrão 2026)
+    fbq.disablePushState = true;
+
+    // Ativa o Processamento Limitado de Dados (LDU) para LGPD/CCPA
+    // Pixel enfileira os eventos enquanto revogado e os libera no grant.
+    fbq('consent', window.__ccMarketing ? 'grant' : 'revoke');
+    fbq('dataProcessingOptions', ['LDU'], 1, 1000);
+
+    fbq('init', '1469019395044653');
+    fbq('track', 'PageView');
+    </script>
+    <!-- End Meta Pixel Code -->
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8HNXV7KTY9"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-8HNXV7KTY9');
+    </script>
+
+    <!-- Descoberta por agentes de IA (RFC 8288/9727/9728) - docs/AGENT_READINESS.md -->
+    <link rel="api-catalog" href="https://boutiqueempresarial.com.br/.well-known/api-catalog">
+    <link rel="service-desc" type="application/json" href="https://boutiqueempresarial.com.br/.well-known/ai-catalog.json">
+    <link rel="service-doc" type="text/plain" href="https://boutiqueempresarial.com.br/llms.txt">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="BoutiqueEmp" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Title: trecho literal do H1 (spec §1); confirmar com a Talita (§9). -->
+    <title>Gerencie a sua área com segurança | Boutique Empresarial</title>
+
+    <meta name="description"
+        content="Seis meses de acompanhamento individual para ter um time que entrega no padrão que você espera e números que mostram o valor do seu trabalho.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://boutiqueempresarial.com.br/mentoria-gerentes">
+    <link rel="alternate" type="text/markdown" href="https://boutiqueempresarial.com.br/mentoria-gerentes.md">
+
+    <meta property="og:url" content="https://boutiqueempresarial.com.br/mentoria-gerentes" />
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Boutique Empresarial">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Gerencie a sua área com segurança | Boutique Empresarial">
+    <meta property="og:description"
+        content="Seis meses de acompanhamento individual para ter um time que entrega no padrão que você espera e números que mostram o valor do seu trabalho.">
+    <meta property="og:image" content="https://boutiqueempresarial.com.br/og-mentoria-gerentes.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Gerencie a sua área com segurança | Boutique Empresarial">
+    <meta name="twitter:description"
+        content="Seis meses de acompanhamento individual para ter um time que entrega no padrão que você espera e números que mostram o valor do seu trabalho.">
+    <meta name="twitter:image" content="https://boutiqueempresarial.com.br/og-mentoria-gerentes.jpg">
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/agendador.css">
+
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://boutiqueempresarial.com.br/#organization","name":"Boutique Empresarial","url":"https://boutiqueempresarial.com.br/","logo":"https://boutiqueempresarial.com.br/boutiquelogo.webp","sameAs":["https://www.linkedin.com/company/boutiqueempresarial"]},{"@type":"WebSite","@id":"https://boutiqueempresarial.com.br/#website","url":"https://boutiqueempresarial.com.br/","name":"Boutique Empresarial","publisher":{"@id":"https://boutiqueempresarial.com.br/#organization"},"inLanguage":"pt-BR"},{"@type":"Person","@id":"https://boutiqueempresarial.com.br/#talita","name":"Talita Issei","jobTitle":"Consultora de gestão e mentora de lideranças","worksFor":{"@id":"https://boutiqueempresarial.com.br/#organization"}},{"@type":"WebPage","@id":"https://boutiqueempresarial.com.br/mentoria-gerentes#webpage","url":"https://boutiqueempresarial.com.br/mentoria-gerentes","name":"Gerencie a sua área com segurança | Boutique Empresarial","description":"Seis meses de acompanhamento individual para ter um time que entrega no padrão que você espera e números que mostram o valor do seu trabalho.","isPartOf":{"@id":"https://boutiqueempresarial.com.br/#website"},"author":{"@id":"https://boutiqueempresarial.com.br/#talita"},"inLanguage":"pt-BR","dateModified":"2026-12-06T00:00:00-03:00","primaryImageOfPage":{"@type":"ImageObject","url":"https://boutiqueempresarial.com.br/og-mentoria-gerentes.jpg","width":1200,"height":630},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".aeo-tldr"]}},{"@type":"FAQPage","@id":"https://boutiqueempresarial.com.br/mentoria-gerentes#faq","mainEntity":[{"@type":"Question","name":"Serve para quem é PJ?","acceptedAnswer":{"@type":"Answer","text":"Sim. Para quem presta serviço como PJ, o foco do reconhecimento passa a ser a valorização do contrato com o cliente."}},{"@type":"Question","name":"A empresa precisa saber que faço a mentoria?","acceptedAnswer":{"@type":"Answer","text":"Não. As mudanças que dependem da empresa são propostas a quem decide, e a mentoria te prepara para levar cada proposta com dados."}},{"@type":"Question","name":"Quanto tempo preciso por semana?","acceptedAnswer":{"@type":"Answer","text":"Além das sessões de 1 hora a cada 15 dias, reserve algumas horas por semana para aplicar as ações na sua área."}},{"@type":"Question","name":"As sessões são online?","acceptedAnswer":{"@type":"Answer","text":"Sim, todas as sessões são online."}},{"@type":"Question","name":"A mentoria garante promoção?","acceptedAnswer":{"@type":"Answer","text":"Não. Promoção e reajuste dependem da empresa. A mentoria constrói os resultados registrados e os critérios combinados com quem decide, que sustentam essa conversa."}},{"@type":"Question","name":"Qual é o investimento?","acceptedAnswer":{"@type":"Answer","text":"Os valores e as condições são apresentados na nossa conversa, depois que eu analisar a sua aplicação e entendermos se a mentoria faz sentido para o seu momento."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://boutiqueempresarial.com.br/"},{"@type":"ListItem","position":2,"name":"Mentoria de Gestão Executiva","item":"https://boutiqueempresarial.com.br/mentoria-gerentes"}]}]}
+    </script>
+
+    <style>
+        /* Página /mentoria-gerentes. Spec: docs/specs/pages/mentoria-gerentes.md;
+           design: docs/specs/design/mentoria-gerentes.md; marca: adr-marca-talita-issei-programa.md.
+           Mesmos padrões da programa-empresario.html; paleta v4, nenhum token novo. */
+        .container.container--wide { max-width: 1120px; }
+        html { scroll-behavior: smooth; }
+        main section { padding: clamp(64px, 9vh, 104px) 0; }
+        main .hero { padding-top: clamp(40px, 6vh, 72px); }
+        main .faixa { padding: 0; }
+
+        h1, h2, h3, .num { letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+        main h1 { font-size: clamp(2.25rem, 4.4vw, 3.375rem); line-height: 1.1; margin-bottom: 24px; text-wrap: pretty; }
+        main h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.15; margin-bottom: 16px; text-wrap: balance; }
+        main h3 { font-size: 1.25rem; line-height: 1.3; margin-bottom: 10px; }
+        em { font-style: italic; color: var(--accent-color); }
+        p { margin-bottom: 1.1rem; font-size: 1.0625rem; color: var(--text-secondary); max-width: 62ch; }
+        p:last-child { margin-bottom: 0; }
+        strong, b { font-weight: 600; color: var(--text-primary); }
+        .apoio { margin-bottom: 0; }
+
+        .eyebrow { display: flex; align-items: center; gap: 12px; text-transform: uppercase; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; color: var(--accent-text); margin-bottom: 16px; }
+        .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; flex: none; }
+        .centro { text-align: center; }
+        .centro .eyebrow { justify-content: center; }
+        .centro p { margin-left: auto; margin-right: auto; }
+
+        .dark { background: var(--ink); color: var(--bg-color); }
+        .dark h1, .dark h2, .dark h3, .dark strong { color: var(--bg-color); }
+        .dark p { color: #d3cdbf; font-weight: 400; }
+        .dark .eyebrow { color: var(--accent-light); }
+        .dark em { color: var(--accent-light); }
+        .sand { background: var(--sand); }
+        .claro { background: var(--card-2); }
+
+        /* ── Botões ───────────────────────────────────────────────────────────── */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 16px 28px; background: var(--accent-color); color: #fff; text-decoration: none; font: inherit; font-size: 1rem; font-weight: 600; line-height: 1.3; border-radius: 10px; border: 1px solid var(--accent-color); cursor: pointer; transition: background-color 0.25s, border-color 0.25s; }
+        .btn::after { content: "→"; font-size: 1.15rem; line-height: 1; }
+        .btn:hover, .btn:focus-visible { background: var(--accent-text); border-color: var(--accent-text); color: #fff; }
+        .btn:focus-visible, .apply-link:focus-visible, summary:focus-visible { outline: 3px solid var(--accent-light); outline-offset: 3px; }
+        .btn[disabled] { opacity: 0.7; cursor: progress; }
+        .so-celular { display: inline; }
+        .so-desktop { display: none; }
+        @media (min-width: 640px) { .so-celular { display: none; } .so-desktop { display: inline; } }
+
+        /* ── Topo ─────────────────────────────────────────────────────────────── */
+        header { background: var(--ink); padding: 16px 0; border-bottom: 1px solid #2c2923; }
+        nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+        .marca { font-family: var(--font-playfair); font-size: 1.25rem; font-weight: 500; color: var(--bg-color); margin: 0; }
+        .marca span { color: var(--accent-light); }
+        .apply-link { display: inline-block; padding: 10px 18px; border-radius: 8px; background: var(--accent-color); color: #fff; font-size: 0.875rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+        .apply-link:hover { background: var(--accent-text); }
+
+        /* ── Hero ─────────────────────────────────────────────────────────────── */
+        .hero-grid { display: grid; gap: 48px; align-items: center; }
+        .hero .lead { font-size: 1.125rem; line-height: 1.65; max-width: 48ch; }
+        .hero-cta { margin-top: 28px; }
+        .micro { font-size: 0.875rem; margin-top: 14px; }
+        .foto { margin: 0; }
+        .foto img { display: block; width: 100%; height: auto; border-radius: 16px; }
+        /* Moldura laranja deslocada (layout): decorativa, sem conteúdo. */
+        .moldura { position: relative; max-width: 420px; width: calc(100% - 32px); justify-self: center; }
+        .moldura::after { content: ""; position: absolute; inset: 16px -16px -16px 16px; border: 1px solid var(--accent-color); border-radius: 18px; z-index: 0; }
+        .moldura picture { position: relative; z-index: 1; display: block; }
+
+        /* ── Faixa laranja ────────────────────────────────────────────────────── */
+        .faixa { background: var(--accent-color); }
+        .faixa p { max-width: none; margin: 0; padding: 14px 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #fff; text-align: center; }
+        .faixa span { margin: 0 12px; }
+
+        /* ── Para quem ────────────────────────────────────────────────────────── */
+        .perfis { display: grid; gap: 16px; margin-top: 32px; }
+        .perfil { padding: 24px; border-radius: 14px; background: var(--card); border: 1px solid #e3dccc; }
+        .perfil svg { display: block; width: 36px; height: 36px; padding: 8px; border-radius: 8px; background: #f6e4d8; color: var(--accent-text); margin-bottom: 18px; }
+        .perfil p { font-size: 1rem; line-height: 1.5; }
+        .perfis ul { list-style: none; display: grid; gap: 16px; }
+        .nao { padding: 24px; border-radius: 14px; }
+        .nao h3 { font-size: 1.125rem; }
+        .nao ul { gap: 12px; margin-top: 12px; }
+        .nao li { position: relative; padding-left: 24px; font-size: 0.9375rem; line-height: 1.5; color: #d3cdbf; }
+        .nao li::before { content: "×"; position: absolute; left: 0; top: 0; color: var(--accent-light); font-weight: 700; }
+
+        /* ── Dores ────────────────────────────────────────────────────────────── */
+        .dores-grid { display: grid; gap: 24px; margin-top: 32px; align-items: start; }
+        .dores { list-style: none; display: grid; gap: 12px; }
+        .dor { display: flex; align-items: flex-start; gap: 14px; padding: 16px 18px; background: var(--card); border: 1px solid #e3dccc; border-radius: 12px; cursor: pointer; font-size: 1rem; line-height: 1.5; color: var(--text-primary); transition: border-color 0.2s; }
+        .dor:hover { border-color: var(--accent-color); }
+        .dor input { appearance: none; flex: none; width: 22px; height: 22px; margin-top: 1px; border: 1.5px solid #8a8276; border-radius: 6px; background: #fff; display: grid; place-content: center; cursor: pointer; }
+        .dor input::after { content: "✓"; color: #fff; font-size: 0.85rem; line-height: 1; transform: scale(0); transition: transform 0.15s; }
+        .dor input:checked { background: var(--accent-color); border-color: var(--accent-color); }
+        .dor input:checked::after { transform: scale(1); }
+        .dor:has(input:checked) { border-color: var(--accent-color); box-shadow: 0 0 0 1px var(--accent-color); }
+        .dor:has(input:focus-visible) { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+        .contador { padding: 28px; border-radius: 16px; }
+        .contador .contador-n { font-family: var(--font-playfair); font-size: 3rem; line-height: 1; color: var(--bg-color); margin-bottom: 14px; }
+        .contador-n b { font-weight: 500; color: var(--accent-light); }
+        .contador p { font-size: 0.9375rem; }
+        .contador .btn { margin-top: 20px; width: 100%; }
+
+        /* ── Talita ───────────────────────────────────────────────────────────── */
+        .talita-grid { display: grid; gap: 48px; align-items: center; }
+        .cargo { font-size: 1rem; margin-bottom: 20px; }
+        .numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; padding-top: 20px; border-top: 1px solid #ddd3bf; }
+        .numeros div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+        .numeros div + div { border-left: 1px solid #ddd3bf; padding-left: 16px; }
+        .numeros dd { margin: 0 0 6px; font-family: var(--font-playfair); font-size: 2rem; line-height: 1; color: var(--accent-color); }
+        .numeros dt { font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+
+        /* ── Método ───────────────────────────────────────────────────────────── */
+        .pilares { list-style: none; display: grid; gap: 16px; margin-top: 36px; }
+        .pilar { padding: 24px; border-radius: 14px; background: #1f1d1a; }
+        .selo { display: inline-block; padding: 4px 10px; border: 1px solid var(--accent-light); border-radius: 999px; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-light); margin-bottom: 18px; }
+        .pilar h3 { font-size: 1.5rem; margin-bottom: 8px; }
+        .pilar .promessa { font-family: var(--font-playfair); font-style: italic; color: var(--bg-color); font-size: 1rem; }
+        .pilar p { font-size: 0.9375rem; }
+
+        /* ── Como funciona ────────────────────────────────────────────────────── */
+        .etapas { list-style: none; display: grid; gap: 16px; margin-top: 36px; }
+        .etapa { padding: 24px; border-radius: 14px; background: var(--card-2); }
+        .etapa .n { display: block; font-family: var(--font-playfair); font-size: 2rem; line-height: 1; color: var(--accent-text); margin-bottom: 12px; }
+        .etapa h3 { font-size: 1.25rem; }
+        .etapa p { font-size: 0.9375rem; }
+        .banda { display: grid; gap: 20px; align-items: center; margin-top: 16px; padding: 28px; border-radius: 14px; }
+        .banda p { font-family: var(--font-playfair); font-size: 1.375rem; line-height: 1.35; color: var(--bg-color); margin: 0; }
+
+        /* ── Aplicação (formulário) ───────────────────────────────────────────── */
+        .comecar-grid { display: grid; gap: 40px; align-items: start; }
+        .selos { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 28px; }
+        .selos li { padding: 6px 14px; border-radius: 999px; border: 1px solid #d6cdbc; background: var(--card); font-size: 0.8125rem; font-weight: 500; color: var(--text-primary); }
+        .passos { list-style: none; display: grid; gap: 16px; counter-reset: p; }
+        .passos li { counter-increment: p; display: grid; grid-template-columns: 32px 1fr; gap: 12px; font-size: 1rem; line-height: 1.55; color: var(--text-secondary); }
+        .passos li::before { content: counter(p); width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--bg-color); display: grid; place-items: center; font-size: 0.8125rem; font-weight: 600; }
+        .form-card { background: var(--card); border: 1px solid #e3dccc; border-radius: 18px; padding: 28px; box-shadow: 0 12px 32px rgba(19, 18, 16, 0.06); min-width: 0; }
+        .form-card form { display: grid; gap: 18px; }
+        .linha { display: grid; gap: 18px; }
+        .campo { display: grid; gap: 8px; min-width: 0; }
+        .campo > label { font-size: 0.9375rem; font-weight: 500; color: var(--text-primary); line-height: 1.4; }
+        .campo .opcional { font-weight: 400; color: var(--text-secondary); }
+        .campo input, .campo select, .campo textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--text-primary); background: var(--card-2); border: 1.5px solid #d6cdbc; border-radius: 10px; padding: 12px 14px; line-height: 1.4; }
+        .campo select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #555 50%), linear-gradient(135deg, #555 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
+        .campo textarea { resize: vertical; min-height: 96px; }
+        .campo input:focus-visible, .campo select:focus-visible, .campo textarea:focus-visible { outline: 3px solid var(--accent-light); outline-offset: 1px; border-color: var(--accent-color); }
+        .campo ::placeholder { color: #6f685c; }
+        .campo.erro input, .campo.erro select, .campo.erro textarea { border-color: #b3261e; }
+        .campo-erro { margin: 0; font-size: 0.875rem; font-weight: 500; color: #b3261e; }
+        .btn-form { width: 100%; }
+        .leg { font-size: 0.8125rem; line-height: 1.5; margin: 0; max-width: none; }
+        .leg a { color: inherit; text-decoration: underline; }
+        .form-falha { margin: 0; padding: 12px 14px; border-radius: 10px; background: #fbe9e7; color: #8c1d18; font-size: 0.9375rem; max-width: none; }
+        .tela h3 { font-size: 1.5rem; }
+        .tela h3:focus { outline: none; }
+        .tela .agendador { margin-top: 20px; }
+
+        /* ── FAQ (título à esquerda, cartões à direita) ───────────────────────── */
+        .aeo { border-top: 0; }
+        .faq-grid { display: grid; gap: 32px; align-items: start; }
+        .aeo .aeo-tldr { margin: 0; }
+        .aeo .aeo-tldr::after { display: none; }
+        .aeo .aeo-tldr p { font-size: 0.9375rem; }
+        .aeo .aeo-faq details { background: var(--card); border: 1px solid #ddd3bf; border-radius: 10px; padding: 0; margin-bottom: 10px; }
+        .aeo .aeo-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; font-weight: 500; line-height: 1.4; color: var(--text-primary); }
+        .aeo .aeo-faq summary::after { content: "+"; float: none; flex: none; color: var(--accent-text); font-size: 1.5rem; line-height: 1; }
+        .aeo .aeo-faq details[open] summary::after { content: "−"; }
+        .aeo .aeo-faq details p { margin: 0; padding: 0 20px 18px; }
+
+        /* ── Fechamento e rodapé ──────────────────────────────────────────────── */
+        .fechamento h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 auto 20px; }
+        .fechamento .btn { margin-top: 8px; }
+        footer { padding: 32px 0; background: var(--ink); border-top: 1px solid #2c2923; font-size: 0.8125rem; color: #bdb6a6; }
+        footer p { color: inherit; font-size: inherit; margin: 0; max-width: none; }
+        footer .nome { font-family: var(--font-playfair); font-size: 1.125rem; color: var(--bg-color); }
+        footer .linha-rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #2c2923; }
+
+        /* ── Barra fixa no celular ────────────────────────────────────────────── */
+        .cta-fixa { display: none; }
+        @media (max-width: 767px) {
+            .cta-fixa { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 12px 16px; background: var(--ink); border-top: 1px solid #2c2923; }
+            .cta-fixa[hidden] { display: none; }
+            .cta-fixa .btn { display: flex; width: 100%; }
+            body { padding-bottom: 88px; }
+            .faixa span { margin: 0 6px; }
+            .faixa p { letter-spacing: 0.1em; font-size: 0.6875rem; }
+        }
+        @media (max-width: 480px) {
+            .form-card { padding: 20px; }
+            .btn { width: 100%; }
+            nav .apply-link { padding: 8px 12px; font-size: 0.8125rem; white-space: normal; text-align: center; max-width: 10rem; }
+        }
+
+        @media (min-width: 640px) {
+            .linha { grid-template-columns: 1fr 1fr; }
+        }
+        @media (min-width: 768px) {
+            .perfis ul { grid-template-columns: repeat(2, 1fr); }
+            .etapas { grid-template-columns: repeat(2, 1fr); }
+            .banda { grid-template-columns: 1fr auto; }
+        }
+        @media (min-width: 900px) {
+            .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 64px; }
+            .perfis { grid-template-columns: 2fr 1fr; }
+            .dores-grid { grid-template-columns: 1.6fr 1fr; gap: 32px; }
+            .contador { position: sticky; top: 24px; }
+            .talita-grid { grid-template-columns: 5fr 7fr; gap: 72px; }
+            .pilares { grid-template-columns: repeat(3, 1fr); }
+            .comecar-grid { grid-template-columns: 1fr 1fr; gap: 64px; }
+            .faq-grid { grid-template-columns: 1fr 1.4fr; gap: 64px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            * { transition: none !important; }
+        }
+    </style>
+</head>
+
+<body>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1469019395044653&ev=PageView&noscript=1"
+    /></noscript>
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo principal</a>
+
+    <header>
+        <div class="container container--wide">
+            <nav aria-label="Topo">
+                <p class="marca">Talita Issei<span>.</span></p>
+                <a href="#aplicacao" class="apply-link">Quero esse acompanhamento</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="conteudo">
+        <section class="hero dark">
+            <div class="container container--wide hero-grid">
+                <div>
+                    <p class="eyebrow">Mentoria individual para gerentes e líderes</p>
+                    <h1>Gerencie a sua área com segurança e tenha os seus resultados <em>reconhecidos pela diretoria.</em></h1>
+                    <p class="lead">Seis meses de acompanhamento individual para ter um time que entrega no padrão que você espera e números que mostram o valor do seu trabalho.</p>
+                    <p class="hero-cta"><a href="#aplicacao" class="btn"><span class="so-desktop">Quero ter meus resultados reconhecidos</span><span class="so-celular">Quero esse acompanhamento</span></a></p>
+                    <p class="micro">Responda a aplicação em 2 minutos. Com o perfil aprovado, você ganha uma conversa de 45 minutos comigo, sem custo, em que eu analiso a sua situação e digo o que precisa ajustar.</p>
+                </div>
+                <figure class="foto moldura">
+                    <picture>
+                        <source type="image/avif" srcset="/assets/mentoria-gerentes/talita-em-pe-560.avif 560w, /assets/mentoria-gerentes/talita-em-pe-900.avif 900w" sizes="(min-width: 900px) 420px, 100vw">
+                        <source type="image/webp" srcset="/assets/mentoria-gerentes/talita-em-pe-560.webp 560w, /assets/mentoria-gerentes/talita-em-pe-900.webp 900w" sizes="(min-width: 900px) 420px, 100vw">
+                        <img src="/assets/mentoria-gerentes/talita-em-pe-900.jpg" width="900" height="1126" fetchpriority="high"
+                            alt="Talita Issei, de blusa branca e calça bege, sorrindo, em pé diante de uma janela com plantas.">
+                    </picture>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Logos (layout, seção 3): fora até chegarem os SVGs e o ok de uso das marcas (spec §9). -->
+
+        <section class="faixa" aria-hidden="true">
+            <div class="container container--wide">
+                <p>Segurança <span>+</span> Autonomia <span>+</span> Reconhecimento</p>
+            </div>
+        </section>
+
+        <section id="para-quem" class="claro">
+            <div class="container container--wide">
+                <p class="eyebrow">Para quem é</p>
+                <h2>Para quem é a mentoria</h2>
+                <div class="perfis">
+                    <ul>
+                        <li class="perfil">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 4.8a3.2 3.2 0 0 1 0 6.4M18 14.8c1.8.7 3 2.6 3 5.2"/></svg>
+                            <p>Gerentes, coordenadores e líderes, <strong>CLT ou PJ</strong>, com uma equipe sob a sua gestão</p>
+                        </li>
+                        <li class="perfil">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+                            <p>Com <strong>anos de experiência</strong> em gestão ou recém-chegados ao cargo</p>
+                        </li>
+                        <li class="perfil">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16v-4M12 16V8M17 16v-6"/></svg>
+                            <p>Que precisam <strong>apresentar os resultados</strong> da área com frequência</p>
+                        </li>
+                        <li class="perfil">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17l6-6 4 4 7-7.5"/><path d="M15 7.5h5.5V13"/></svg>
+                            <p>Que querem <strong>crescer na carreira</strong> e ser reconhecidos pelo que entregam</p>
+                        </li>
+                        <li class="perfil">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>
+                            <p>Que já fizeram cursos de gestão e querem um <strong>acompanhamento feito para a realidade</strong> da própria área</p>
+                        </li>
+                    </ul>
+                    <aside class="nao dark" aria-labelledby="nao-titulo">
+                        <h3 id="nao-titulo">Não é para você se</h3>
+                        <ul>
+                            <li>Procura uma fórmula pronta, sem aplicar na sua própria área</li>
+                            <li>Ainda não tem uma equipe sob a sua gestão</li>
+                            <li>Não tem disponibilidade para uma sessão a cada 15 dias e algumas horas por semana para aplicar o que for combinado</li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section id="dores" class="sand">
+            <div class="container container--wide">
+                <p class="eyebrow">O que trava hoje</p>
+                <h2>Talvez você se reconheça em algum destes pontos</h2>
+                <p class="apoio">Marque o que se parece com a sua semana.</p>
+                <div class="dores-grid">
+                    <ul class="dores">
+                        <li><label class="dor"><input type="checkbox"><span>Você revisa tudo o que o time entrega, porque tem receio de que algum erro passe.</span></label></li>
+                        <li><label class="dor"><input type="checkbox"><span>A maior parte da sua semana vai para conferir, orientar e corrigir, e não sobra tempo para atuar de forma mais estratégica na área.</span></label></li>
+                        <li><label class="dor"><input type="checkbox"><span>Você trabalha muito, mas na hora de apresentar os resultados, faltam números que provem o que você fez.</span></label></li>
+                        <li><label class="dor"><input type="checkbox"><span>Você sente que a diretoria ainda não enxerga tudo o que você entrega.</span></label></li>
+                        <li><label class="dor"><input type="checkbox"><span>Pela sua experiência, você esperava já estar em outro patamar.</span></label></li>
+                        <li><label class="dor"><input type="checkbox"><span>Você toma decisões importantes sem ter com quem confirmar se está no caminho certo.</span></label></li>
+                    </ul>
+                    <div class="contador dark">
+                        <p class="contador-n" aria-live="polite"><b id="dores-n">0</b> de 6</p>
+                        <p>Esses pontos têm solução quando a sua gestão ganha estrutura: método, rotina e números.</p>
+                        <a href="#aplicacao" class="btn">Quero gerenciar com segurança</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="talita">
+            <div class="container container--wide talita-grid">
+                <figure class="foto moldura">
+                    <picture>
+                        <source type="image/avif" srcset="/assets/mentoria-gerentes/talita-notebook-480.avif 480w, /assets/mentoria-gerentes/talita-notebook-800.avif 800w" sizes="(min-width: 900px) 420px, 100vw">
+                        <source type="image/webp" srcset="/assets/mentoria-gerentes/talita-notebook-480.webp 480w, /assets/mentoria-gerentes/talita-notebook-800.webp 800w" sizes="(min-width: 900px) 420px, 100vw">
+                        <img src="/assets/mentoria-gerentes/talita-notebook-800.jpg" width="800" height="1200" loading="lazy"
+                            alt="Talita Issei, de roupa clara, sorrindo, sentada com um notebook ao lado.">
+                    </picture>
+                </figure>
+                <div>
+                    <p class="eyebrow">Quem conduz a mentoria</p>
+                    <h2>Eu sou a <em>Talita Issei.</em></h2>
+                    <p class="cargo">Consultora de gestão e mentora de lideranças</p>
+                    <p>Construí minha base na área de talentos, em multinacionais como KPMG, Randstad e Page. Liderei equipes, geri carteiras de clientes como Itaú, Accenture e Vivo e reportei indicadores diretamente a diretores e sócios. Conheço por dentro essa cobrança.</p>
+                    <p>Hoje, como consultora, ajudo empresas no Brasil, em Portugal e nos EUA a estruturar a gestão e a desenvolver as suas lideranças. Nesta mentoria, levo esse método para a gestão da sua área.</p>
+                    <dl class="numeros">
+                        <div><dt>anos de carreira em multinacionais</dt><dd class="num">15+</dd></div>
+                        <div><dt>anos liderando equipes e projetos</dt><dd class="num">8+</dd></div>
+                        <div><dt>anos como consultora e mentora</dt><dd class="num">5+</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section id="metodo" class="dark">
+            <div class="container container--wide">
+                <p class="eyebrow">O método</p>
+                <h2>Três pilares em seis meses</h2>
+                <ol class="pilares">
+                    <li class="pilar">
+                        <span class="selo">Primeiros 30 dias</span>
+                        <h3>Segurança</h3>
+                        <p class="promessa">Pare de se perguntar se está fazendo do jeito certo.</p>
+                        <p>Logo no primeiro mês, você recebe um diagnóstico da sua gestão e um plano com as prioridades, o uso do seu tempo e a forma de conduzir as conversas com a diretoria sobre a sua área. E já começa a resolver o que mais pesa hoje.</p>
+                    </li>
+                    <li class="pilar">
+                        <span class="selo">30 a 90 dias</span>
+                        <h3>Autonomia</h3>
+                        <p class="promessa">Tenha um time que entrega no padrão que você espera.</p>
+                        <p>Você deixa de revisar tudo, ganha tempo para atuar de forma estratégica e passa a decidir com mais liberdade.</p>
+                    </li>
+                    <li class="pilar">
+                        <span class="selo">90 a 180 dias</span>
+                        <h3>Reconhecimento</h3>
+                        <p class="promessa">Seja visto pelo que você entrega.</p>
+                        <p>Os seus resultados chegam à diretoria em números, e você chega à conversa sobre o seu próximo passo com provas do que a sua gestão mudou.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="como-funciona" class="sand">
+            <div class="container container--wide">
+                <p class="eyebrow">Como funciona</p>
+                <h2>Como funciona a mentoria</h2>
+                <ul class="etapas">
+                    <li class="etapa">
+                        <span class="n" aria-hidden="true">01</span>
+                        <h3>Plano sob medida</h3>
+                        <p>Feito para o seu momento, o seu cargo e os seus objetivos de carreira, com ações para aplicar já no dia seguinte.</p>
+                    </li>
+                    <li class="etapa">
+                        <span class="n" aria-hidden="true">02</span>
+                        <h3>6 sessões individuais</h3>
+                        <p>De 1 hora, a cada 15 dias, nos três primeiros meses. Cada uma termina com as ações da quinzena definidas.</p>
+                    </li>
+                    <li class="etapa">
+                        <span class="n" aria-hidden="true">03</span>
+                        <h3>Acompanhamento semanal</h3>
+                        <p>Pelo WhatsApp, durante os seis meses, para validar as suas decisões entre as sessões.</p>
+                    </li>
+                    <li class="etapa">
+                        <span class="n" aria-hidden="true">04</span>
+                        <h3>Balanços no mês 3 e no mês 6</h3>
+                        <p>Mostrando o quanto você evoluiu desde o ponto de partida.</p>
+                    </li>
+                </ul>
+                <div class="banda dark">
+                    <p>Você aplica na sua área, e eu direciono e valido cada passo.</p>
+                    <a href="#aplicacao" class="btn">Quero esse acompanhamento</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="aplicacao" class="claro">
+            <div class="container container--wide comecar-grid">
+                <div>
+                    <p class="eyebrow">Aplicação</p>
+                    <h2>Como entrar na mentoria</h2>
+                    <ul class="selos">
+                        <li>Aplicação individual</li>
+                        <li>Análise da Talita</li>
+                        <li>Conversa online</li>
+                    </ul>
+                    <ol class="passos">
+                        <li><span><b>Você responde a aplicação</b>, com algumas perguntas rápidas sobre você e a sua área.</span></li>
+                        <li><span><b>Escolhe o horário.</b> Se o seu perfil tiver o que a mentoria atende, a agenda abre logo em seguida.</span></li>
+                        <li><span><b>Conversamos.</b> Com o perfil aprovado, você agenda uma conversa individual de 45 minutos comigo, sem custo. Nela, eu analiso a sua situação e digo o que precisa ajustar na sua gestão. Se fizer sentido para os dois lados, apresento como a mentoria funciona.</span></li>
+                    </ol>
+                </div>
+                <div class="form-card">
+                    <form id="form-oferta" novalidate>
+                        <div class="linha">
+                            <div class="campo">
+                                <label for="f-nome">Seu nome</label>
+                                <input id="f-nome" name="nome_completo" type="text" autocomplete="name" required aria-describedby="err-nome_completo">
+                                <p class="campo-erro" id="err-nome_completo" hidden></p>
+                            </div>
+                            <div class="campo">
+                                <label for="f-whats">WhatsApp com DDD</label>
+                                <input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required aria-describedby="err-whatsapp">
+                                <p class="campo-erro" id="err-whatsapp" hidden></p>
+                            </div>
+                        </div>
+                        <div class="campo">
+                            <label for="f-email">Seu e-mail</label>
+                            <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="err-email">
+                            <p class="campo-erro" id="err-email" hidden></p>
+                        </div>
+                        <div class="linha">
+                            <div class="campo">
+                                <label for="f-vinculo">Você trabalha como</label>
+                                <select id="f-vinculo" name="vinculo" required aria-describedby="err-vinculo">
+                                    <option value="">Selecione</option>
+                                    <option>CLT</option>
+                                    <option>PJ</option>
+                                </select>
+                                <p class="campo-erro" id="err-vinculo" hidden></p>
+                            </div>
+                            <div class="campo">
+                                <label for="f-cargo">Seu cargo</label>
+                                <select id="f-cargo" name="cargo" required aria-describedby="err-cargo">
+                                    <option value="">Selecione</option>
+                                    <option>Supervisor(a)</option>
+                                    <option>Coordenador(a)</option>
+                                    <option>Gerente</option>
+                                    <option>Outro</option>
+                                </select>
+                                <p class="campo-erro" id="err-cargo" hidden></p>
+                            </div>
+                        </div>
+                        <div class="campo">
+                            <label for="f-renda">Sua renda mensal</label>
+                            <select id="f-renda" name="faturamento_gerente" required aria-describedby="err-faturamento_gerente">
+                                <option value="">Selecione</option>
+                                <option value="Até R$ 3 mil">Até R$ 3 mil</option>
+                                <option value="R$ 3 a 5 mil">R$ 3 mil a R$ 5 mil</option>
+                                <option value="R$ 5 a 8 mil">R$ 5 mil a R$ 8 mil</option>
+                                <option value="R$ 8 a 12 mil">R$ 8 mil a R$ 12 mil</option>
+                                <option value="R$ 12 a 20 mil">R$ 12 mil a R$ 20 mil</option>
+                                <option value="Acima de R$ 20 mil">Acima de R$ 20 mil</option>
+                            </select>
+                            <p class="campo-erro" id="err-faturamento_gerente" hidden></p>
+                        </div>
+                        <div class="campo">
+                            <label for="f-desafio">Qual é hoje o seu maior desafio na gestão? <span class="opcional">(opcional)</span></label>
+                            <textarea id="f-desafio" name="maior_desafio_gerente_outro" rows="3" placeholder="Ex.: reviso tudo o que o time entrega..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-form">Enviar aplicação</button>
+                        <p class="form-falha" id="f-falha" role="alert" hidden>Não foi possível enviar a sua aplicação. Verifique a sua conexão e tente de novo.</p>
+                        <p class="leg">Seus dados são usados só para entrar em contato sobre a sua aplicação, conforme a <a href="/privacidade" target="_blank" rel="noopener">LGPD</a>. Nada de spam.</p>
+                    </form>
+
+                    <!-- Telas pós-envio (spec §5): quem escolhe é o CRM, pelo /link. -->
+                    <div class="tela" id="tela-agenda" hidden>
+                        <h3 data-tela-titulo tabindex="-1">O seu perfil tem o que a mentoria atende</h3>
+                        <p>Escolha o horário da nossa conversa. São 45 minutos, online e sem custo, em que eu analiso a sua situação e digo o que precisa ajustar.</p>
+                        <p class="ag-sr" data-ag-titulo tabindex="-1"></p>
+                        <p class="ag-sr" data-ag-anuncio role="status" aria-live="polite"></p>
+                        <div class="agendador" id="agendador"></div>
+                    </div>
+                    <div class="tela" id="tela-analise" hidden>
+                        <h3 data-tela-titulo tabindex="-1">Recebemos a sua aplicação</h3>
+                        <p>Obrigada pelo interesse. Vou analisar o seu caso com atenção e, se o seu perfil for aprovado, entro em contato pelo WhatsApp.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AEO-BODY:START -->
+        <!-- O bloco AEO é a seção de dúvidas (spec §3.1; exceção de posição em HARNESS_AEO §B3).
+             O .aeo-tldr é montado só com frases literais da página. -->
+        <section id="duvidas" class="aeo" aria-label="Resumo e perguntas frequentes">
+            <div class="container container--wide faq-grid">
+                <div>
+                    <p class="eyebrow">Dúvidas</p>
+                    <h2>Perguntas frequentes</h2>
+                    <div class="aeo-tldr">
+                        <p>Mentoria individual para gerentes e líderes. Seis meses de acompanhamento individual para ter um time que entrega no padrão que você espera e números que mostram o valor do seu trabalho. Responda a aplicação em 2 minutos. Com o perfil aprovado, você ganha uma conversa de 45 minutos comigo, sem custo, em que eu analiso a sua situação e digo o que precisa ajustar.</p>
+                    </div>
+                </div>
+                <div class="aeo-faq">
+                    <details>
+                        <summary>Serve para quem é PJ?</summary>
+                        <p>Sim. Para quem presta serviço como PJ, o foco do reconhecimento passa a ser a valorização do contrato com o cliente.</p>
+                    </details>
+                    <details>
+                        <summary>A empresa precisa saber que faço a mentoria?</summary>
+                        <p>Não. As mudanças que dependem da empresa são propostas a quem decide, e a mentoria te prepara para levar cada proposta com dados.</p>
+                    </details>
+                    <details>
+                        <summary>Quanto tempo preciso por semana?</summary>
+                        <p>Além das sessões de 1 hora a cada 15 dias, reserve algumas horas por semana para aplicar as ações na sua área.</p>
+                    </details>
+                    <details>
+                        <summary>As sessões são online?</summary>
+                        <p>Sim, todas as sessões são online.</p>
+                    </details>
+                    <details>
+                        <summary>A mentoria garante promoção?</summary>
+                        <p>Não. Promoção e reajuste dependem da empresa. A mentoria constrói os resultados registrados e os critérios combinados com quem decide, que sustentam essa conversa.</p>
+                    </details>
+                    <details>
+                        <summary>Qual é o investimento?</summary>
+                        <p>Os valores e as condições são apresentados na nossa conversa, depois que eu analisar a sua aplicação e entendermos se a mentoria faz sentido para o seu momento.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <!-- AEO-BODY:END -->
+
+        <section class="dark fechamento centro">
+            <div class="container container--wide">
+                <p class="eyebrow">Próximo passo</p>
+                <h2>A sua gestão <em>merece ser vista.</em></h2>
+                <p>Responda a aplicação. Com o perfil aprovado, conversamos por 45 minutos: eu analiso a sua situação e digo o que precisa ajustar na sua gestão.</p>
+                <p><a href="#aplicacao" class="btn"><span class="so-desktop">Quero ter meus resultados reconhecidos</span><span class="so-celular">Quero esse acompanhamento</span></a></p>
+                <p class="micro">Aplicação individual · Análise da Talita Issei</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container container--wide">
+            <p class="nome">Talita Issei</p>
+            <p>Consultora de gestão e mentora de lideranças</p>
+            <div class="linha-rodape">
+                <p>© 2026 Talita Issei · Mentoria de Gestão Executiva</p>
+                <p>Sessões individuais e online</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="cta-fixa" hidden>
+        <a href="#aplicacao" class="btn">Quero esse acompanhamento</a>
+    </div>
+
+    <script type="application/json" id="oferta-config">
+    {
+        "formulario": "mentoria",
+        "secao": "aplicacao",
+        "chaveConfirmado": "be_mentoria_confirmado",
+        "confirmacao": "/mentoria-gerentes-confirmado",
+        "fixos": {
+            "modelo_negocio": "",
+            "modelo_negocio_outro": "",
+            "tamanho_equipe": "",
+            "faturamento_mensal": "",
+            "maior_problema_gestao": "",
+            "maior_problema_gestao_outro": "",
+            "posicao": "Lidero um time na empresa (gerente, coordenador, supervisor)",
+            "pessoas_lideradas": "",
+            "maior_desafio_gerente": "",
+            "objetivo_12m": "",
+            "objetivo_12m_outro": ""
+        }
+    }
+    </script>
+    <script type="module" src="/js/pagina-oferta.js"></script>
+</body>
+
+</html>

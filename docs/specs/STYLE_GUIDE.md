@@ -28,6 +28,8 @@ O design deve transmitir autoridade sem gritar.
 | **Ouro para texto** | `--gold-text` | `text-[#886829]` | `#886829` | O único ouro que pode carregar uma palavra (≥ 4.5:1). `HARNESS_AEO.md` §B5. |
 | **Borda** | `--border-color` | `border-gray-200` ou `border-[#E5E5E5]` | `#E5E5E5` | Divisórias sutis. |
 
+Páginas de oferta da Talita (Programa, Mentoria): wordmark Talita Issei., ver [`adr-marca-talita-issei-programa.md`](adr-marca-talita-issei-programa.md).
+
 ## Tipografia
 
 ### Títulos (Serif)
