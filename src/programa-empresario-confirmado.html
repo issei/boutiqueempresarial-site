@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Facebook Domain Verification -->
+    <meta name="facebook-domain-verification" content="mwj9leq8r1nzwxtlmfc5ntempn8wst" />
+
+    <!-- Consent Mode v2 (padrão negado) — precede Pixel e GA4. Ver docs/specs/design/cookie-consent.md -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        (function () {
+            var cat = null;
+            try {
+                var raw = JSON.parse(localStorage.getItem("be_consent") || "null");
+                if (raw && raw.v === 1) cat = raw.cat;
+            } catch (e) { /* modo privado: trata como quem ainda não decidiu */ }
+            window.__ccMarketing = !!(cat && cat.marketing);
+            gtag("consent", "default", {
+                ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+                analytics_storage: "denied", functionality_storage: "granted",
+                security_storage: "granted", wait_for_update: 500
+            });
+            if (cat) {
+                var s = function (on) { return on ? "granted" : "denied"; };
+                gtag("consent", "update", {
+                    ad_storage: s(cat.marketing), ad_user_data: s(cat.marketing),
+                    ad_personalization: s(cat.marketing), analytics_storage: s(cat.analytics)
+                });
+            }
+        })();
+    </script>
+    <script type="module" src="/js/cookie-consent.js"></script>
+    <!-- Meta Pixel Code 2026 Implementation -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    var go=function(){s.parentNode.insertBefore(t,s)};
+    f.addEventListener('load',function(){'requestIdleCallback' in f?f.requestIdleCallback(go):setTimeout(go,1)})}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq.disablePushState = true;
+    fbq('consent', window.__ccMarketing ? 'grant' : 'revoke');
+    fbq('dataProcessingOptions', ['LDU'], 1, 1000);
+    fbq('init', '1469019395044653');
+    fbq('track', 'PageView');
+    </script>
+    <!-- End Meta Pixel Code -->
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8HNXV7KTY9"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-8HNXV7KTY9');
+    </script>
+
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Esqueleto técnico (spec programa-empresario.md §6): o texto e o vídeo da Talita estão
+         pendentes (§9 item 1). Title e description só com frases que já existem na página do programa. -->
+    <title>Programa Empresário | Boutique Empresarial</title>
+    <meta name="description" content="O primeiro passo é uma conversa de 45 minutos, online, com a Talita.">
+    <meta name="robots" content="noindex, follow">
+
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        main { padding: clamp(48px, 10vh, 120px) 0; }
+        .marca { font-family: var(--font-playfair); font-size: clamp(2rem, 5vw, 3rem); font-weight: 500; color: var(--text-primary); margin-bottom: 24px; }
+        .marca span { color: var(--accent-color); }
+        .conf { display: grid; gap: 12px; margin-bottom: 32px; font-size: 1.125rem; color: var(--text-primary); }
+        .conf a { color: var(--accent-text); word-break: break-all; }
+        /* Slot do vídeo de boas-vindas: 16:9, sem autoplay com som, legenda (<track>) obrigatória. */
+        .video { aspect-ratio: 16 / 9; width: 100%; border-radius: 16px; background: var(--sand); }
+    </style>
+</head>
+
+<body>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1469019395044653&ev=PageView&noscript=1"
+    /></noscript>
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo principal</a>
+
+    <main id="conteudo">
+        <div class="container">
+            <!-- PENDENTE (§9 item 1): título e texto da Talita. Até lá, só a marca. -->
+            <h1 class="marca">Talita Issei<span>.</span></h1>
+
+            <!-- Dados do agendamento, de sessionStorage (be_programa_confirmado). Sem eles (acesso
+                 direto), o bloco fica oculto e a página não quebra. -->
+            <div class="conf" id="conf-dados" hidden>
+                <p data-conf-quando></p>
+                <p><a data-conf-meet hidden></a></p>
+            </div>
+
+            <!-- PENDENTE (§9 item 1): vídeo de boas-vindas. Hospedagem e formato pelo ASSETS_GUIDE.md;
+                 <video controls preload="metadata"> com <track kind="captions" srclang="pt-BR">. -->
+            <div class="video" id="video-boas-vindas" hidden></div>
+        </div>
+    </main>
+
+    <!-- Schedule (Pixel) e agendamento_confirmado (GA4) disparam aqui, uma vez por sessão, e só
+         quando o agendamento veio do formulário (spec §6). Nenhum dado pessoal nos eventos. -->
+    <script>
+        (function () {
+            var CHAVE = 'be_programa_confirmado';
+            var d = null;
+            try { d = JSON.parse(sessionStorage.getItem(CHAVE) || 'null'); } catch (e) { /* modo privado */ }
+            if (!d || typeof d.quando !== 'string') return;
+
+            document.querySelector('[data-conf-quando]').textContent = d.quando;
+            var meet = document.querySelector('[data-conf-meet]');
+            if (/^https:\/\/meet\.google\.com\/[a-z0-9-]+$/i.test(d.meetUrl || '')) {
+                meet.href = d.meetUrl;
+                meet.textContent = d.meetUrl;
+                meet.hidden = false;
+            }
+            document.getElementById('conf-dados').hidden = false;
+
+            try {
+                if (sessionStorage.getItem(CHAVE + '_evento')) return;
+                sessionStorage.setItem(CHAVE + '_evento', '1');
+            } catch (e) { return; }
+            try { fbq('track', 'Schedule'); } catch (e) { /* bloqueador */ }
+            try { gtag('event', 'agendamento_confirmado', { form: 'programa' }); } catch (e) { /* idem */ }
+        })();
+    </script>
+</body>
+
+</html>
