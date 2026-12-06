@@ -114,7 +114,9 @@ const HEADERS = [
   'Maior Desafio (Gerente)', 'Desafio Gerente (Outro)',
   'Objetivo 12 meses', 'Objetivo (Outro)',
   'Faturamento (Gerente)', // Emenda 1
-  'Formulário' // Spec 032 do CRM: "analise" = página /analise; vazio = formulário antigo. Sempre no fim
+  'Formulário', // Spec 032 do CRM: "analise" = /analise; "programa" e "mentoria" = páginas de oferta (Specs 033/034)
+  // Specs 033/034: só acrescentar no fim. ensureSheet estende o cabeçalho no lugar quando o atual é prefixo deste.
+  'Cargo'
 ];
 
 /* ========================================================================== */
@@ -351,6 +353,16 @@ function ensureSheet(name, headers) {
   const matches = current.length >= headers.length &&
     headers.every(function (h, i) { return String(current[i]).trim() === h; });
 
+  // Coluna nova no fim (ex.: 'Cargo'): o cabeçalho atual é prefixo do novo. Estende no lugar, sem
+  // arquivar a aba nem deslocar dados: as linhas antigas ficam com a célula nova vazia.
+  const prefixo = !matches && current.length < headers.length &&
+    current.every(function (h, i) { return String(h).trim() === headers[i]; });
+  if (prefixo) {
+    sheet.getRange(1, current.length + 1, 1, headers.length - current.length)
+      .setValues([headers.slice(current.length)]);
+    return sheet;
+  }
+
   if (!matches) {
     const stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyyMMdd_HHmmss');
     sheet.setName(name + '_legado_' + stamp);
@@ -485,7 +497,8 @@ function saveToSheet(data, capiStatus) {
     sanitizeInput(data.objetivo_12m),
     sanitizeInput(data.objetivo_12m_outro),
     sanitizeInput(data.faturamento_gerente),
-    sanitizeInput(data.formulario)
+    sanitizeInput(data.formulario),
+    sanitizeInput(data.cargo)
   ]);
 }
 
@@ -563,8 +576,12 @@ function buildLeadEmail(data, capiStatus) {
     caminho === 'gerente' ? 'Caminho: Gerente' : (caminho === 'empresario' ? 'Caminho: Empresário' : null),
     // Página /analise (Spec 032 do CRM): o lead passa por análise antes de agendar.
     data.formulario === 'analise' ? 'Formulário: Análise de Operação e Equipe (analisar antes de agendar)' : null,
+    // Specs 033/034 do CRM: quem decide agenda ou análise é o CRM, não este aviso.
+    data.formulario === 'programa' ? 'Formulário: Programa Empresário' : null,
+    data.formulario === 'mentoria' ? 'Formulário: Mentoria de Gestão' : null,
   ].concat(caminho === 'gerente' ? [
     'Vínculo: ' + plainText(data.vinculo),
+    data.cargo ? 'Cargo: ' + plainText(data.cargo) : null,
     'Pessoas lideradas: ' + plainText(data.pessoas_lideradas),
     'Maior desafio: ' + withOther(data.maior_desafio_gerente, data.maior_desafio_gerente_outro),
     'Objetivo em 12 meses: ' + withOther(data.objetivo_12m, data.objetivo_12m_outro),
@@ -713,7 +730,8 @@ function sendToMetaCAPI(data) {
         // D6: só o caminho vai à Meta. Vínculo, objetivo, desafio e pessoas lideradas ficam fora.
         lead_caminho: leadCaminho(data),
         // Spec 032 do CRM: separa os públicos das duas páginas de entrada. Não é dado pessoal.
-        lead_formulario: data.formulario === 'analise' ? 'analise' : 'aplicacao'
+        // Specs 033/034: programa e mentoria têm público próprio. Renda e cargo nunca vão à Meta.
+        lead_formulario: ['analise', 'programa', 'mentoria'].indexOf(data.formulario) >= 0 ? data.formulario : 'aplicacao'
       }
     }]
   };
