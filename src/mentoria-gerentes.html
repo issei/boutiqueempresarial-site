@@ -300,6 +300,16 @@
             .form-card { padding: 20px; }
             .btn { width: 100%; }
             nav .apply-link { padding: 8px 12px; font-size: 0.8125rem; white-space: normal; text-align: center; max-width: 10rem; }
+            /* As 3 colunas não encolhem abaixo da palavra mais longa ("MULTINACIONAIS"): com 16px de
+               gap/recuo e 0.08em de espaçamento, somavam 349px — o miolo exato de 375px, e transbordava
+               em 360px e nas fontes do Linux. Aperta só o respiro; a grade e o texto ficam iguais. */
+            .numeros { gap: 12px; }
+            .numeros div + div { padding-left: 12px; }
+            .numeros dt { letter-spacing: 0.04em; }
+        }
+        @media (max-width: 359px) {
+            .numeros { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .numeros dt { overflow-wrap: anywhere; hyphens: auto; }
         }
 
         @media (min-width: 640px) {
