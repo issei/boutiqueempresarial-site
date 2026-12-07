@@ -186,6 +186,15 @@
         .faixa p { max-width: none; margin: 0; padding: 14px 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #fff; text-align: center; }
         .faixa span { margin: 0 12px; }
 
+        /* ── Logos (layout, seção 3) ──────────────────────────────────────────── */
+        main .logos { padding: 28px 0 32px; background: #fff; border-top: 1px solid #ece5d6; border-bottom: 1px solid #ece5d6; }
+        .logos-rotulo { max-width: none; margin: 0 0 20px; text-align: center; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-secondary); text-wrap: balance; }
+        .logos-lista { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px 48px; margin: 0; padding: 0; }
+        .logos-lista img { display: block; max-width: 100%; height: auto; }
+        @media (max-width: 639px) {
+            .logos-lista { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; gap: 24px 16px; }
+        }
+
         /* ── Para quem ────────────────────────────────────────────────────────── */
         .perfis { display: grid; gap: 16px; margin-top: 32px; }
         .perfil { padding: 24px; border-radius: 14px; background: var(--card); border: 1px solid #e3dccc; }
@@ -380,7 +389,19 @@
             </div>
         </section>
 
-        <!-- Logos (layout, seção 3): fora até chegarem os SVGs e o ok de uso das marcas (spec §9). -->
+        <section class="logos" aria-labelledby="logos-rotulo">
+            <div class="container container--wide">
+                <p id="logos-rotulo" class="logos-rotulo">Trajetória construída em multinacionais e grandes clientes</p>
+                <ul class="logos-lista">
+                    <li><img src="/assets/logos/kpmg.svg" alt="KPMG" width="70" height="28" loading="lazy" decoding="async"></li>
+                    <li><img src="/assets/logos/randstad.svg" alt="Randstad" width="96" height="20" loading="lazy" decoding="async"></li>
+                    <li><img src="/assets/logos/michael-page.svg" alt="Michael Page" width="126" height="24" loading="lazy" decoding="async"></li>
+                    <li><img src="/assets/logos/itau.svg" alt="Itaú" width="30" height="30" loading="lazy" decoding="async"></li>
+                    <li><img src="/assets/logos/accenture.svg" alt="Accenture" width="99" height="26" loading="lazy" decoding="async"></li>
+                    <li><img src="/assets/logos/vivo.svg" alt="Vivo" width="76" height="28" loading="lazy" decoding="async"></li>
+                </ul>
+            </div>
+        </section>
 
         <section class="faixa" aria-hidden="true">
             <div class="container container--wide">

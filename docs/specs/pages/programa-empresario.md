@@ -52,7 +52,7 @@ implementação; o PDF vence esta tabela.
 | :-- | :-- | :-- | :-- |
 | 1 | Topo | creme | wordmark "Talita Issei." (Playfair, ponto em laranja) à esquerda, sem link de saída; botão "Quero começar" |
 | 2 | Hero | creme | eyebrow "Para empresas de 3 a 20 funcionários"; H1 "A sua empresa funcionando *sem depender de você para tudo.*" (itálico laranja); subtítulo (= description); botão; microtexto "O primeiro passo é uma conversa de 45 minutos em que eu analiso a sua empresa."; foto na mesa à direita (FOTO 1) |
-| 3 | Logos | branco | rótulo "Trajetória construída em multinacionais e grandes clientes"; KPMG, Randstad, PageGroup, Itaú, Accenture, Vivo (§9) |
+| 3 | Logos | branco | rótulo "Trajetória construída em multinacionais e grandes clientes"; KPMG, Randstad, PageGroup, Itaú, Accenture, Vivo. O grupo não publica mais um SVG com o nome "PageGroup": o site de investidores usa só a marca "Michael Page", e é ela que está na faixa (`alt="Michael Page"`). Trocar o arquivo se a Talita tiver o "PageGroup" oficial (§9) |
 | 4 | `#para-quem` | creme | eyebrow "Para quem é"; H2 "Para quem é o programa"; apoio "Para empresas de 3 a 20 funcionários que cresceram em volume, mas continuam dependendo dos sócios para quase tudo funcionar."; cartão claro "É para você se" (5 itens com check, trechos em negrito) e cartão escuro "Não é para você se" (3 itens com ×) |
 | 5 | `#dores` | bege | eyebrow "O que trava hoje"; H2 "Talvez você se reconheça"; apoio "Marque o que se parece com a sua semana."; 6 itens marcáveis (grade 2×3); caixa com contador "**0** de 6", texto "Cada frase marcada é um lugar onde você paga o time e ainda faz parte do trabalho junto. Mais seis meses assim é contratar mais gente e continuar sendo o ponto por onde tudo passa." e botão escuro |
 | 6 | `#seis-meses` | creme claro | eyebrow "Onde você chega"; H2 "Daqui a *seis meses.*"; apoio "O que muda na sua semana quando a empresa deixa de depender de você para tudo."; cartão "Hoje" (3 frases) → seta → cartão escuro "Daqui a seis meses" (3 frases, Playfair) |
@@ -196,7 +196,7 @@ os dois chegarem (§9). O que já vale:
 ## 9. Pendências (bloqueiam o ar)
 
 1. Vídeo de boas-vindas da Talita e o **texto da página de confirmação** (D5).
-2. SVGs dos 6 logos e confirmação de que o uso das marcas é permitido.
+2. ~~SVGs dos 6 logos e permissão de uso.~~ **Resolvido em 2026-12-07:** o Issei pediu a faixa "conforme layout" (vale como ok de uso das marcas) e autorizou baixar os SVGs. Estão em `src/assets/logos/` (KPMG, Randstad, Itaú, Accenture e Vivo do Wikimedia Commons; o da Page é o do site do grupo, ver §3), nas cores originais como no layout.
 3. Confirmar que `FOTO 1.jpg`/`FOTO 2.jpg` são `IMG_2384.jpg`/`IMG_2542.jpg` em alta resolução
    (o briefing pede os originais).
 4. Title dentro de 60 caracteres (§1) e posição do campo de e-mail (§4): ok da Talita.
