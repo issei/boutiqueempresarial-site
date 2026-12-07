@@ -46,15 +46,15 @@ export function testarOferta(p) {
       return posts[0];
     };
 
-    test('faixa de logos (layout, seção 3): rótulo e 6 logos com alt, carregados, sem transbordo', async ({ page }) => {
+    test('faixa de logos (layout, seção 3): rótulo e 5 logos com alt, carregados, sem transbordo', async ({ page }) => {
       await page.setViewportSize({ width: 360, height: 800 });
       await page.goto(`/${p.slug}`);
       const faixa = page.locator('main section.logos');
       await expect(faixa.locator('.logos-rotulo')).toHaveText('Trajetória construída em multinacionais e grandes clientes');
       const logos = faixa.locator('img');
-      await expect(logos).toHaveCount(6);
+      await expect(logos).toHaveCount(5);
       expect(await logos.evaluateAll((els) => els.map((i) => i.alt)))
-        .toEqual(['KPMG', 'Randstad', 'Michael Page', 'Itaú', 'Accenture', 'Vivo']);
+        .toEqual(['KPMG', 'Randstad', 'Itaú', 'Accenture', 'Vivo']);
       for (const img of await logos.all()) {
         await img.scrollIntoViewIfNeeded();
         await expect.poll(() => img.evaluate((i) => i.complete && i.naturalWidth > 0)).toBe(true);
