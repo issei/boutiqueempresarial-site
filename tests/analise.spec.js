@@ -1,25 +1,25 @@
 import fs from 'node:fs';
 import { test, expect } from '@playwright/test';
 
-// Página /analise (noindex) — texto de docs/specs/design/home-analise-operacao.md, página de entrada em
-// docs/specs/design/pagina-analise-operacao.md. O rótulo do
-// CTA e o destino são afirmados literalmente: são o que liga a página à aplicação.
+// Página /analise (noindex). Layout e texto: "Página Análise - nova versão (4)" (16/12); página de entrada
+// em docs/specs/design/pagina-analise-operacao.md. O rótulo do CTA e o destino são afirmados
+// literalmente: são o que liga a página à aplicação.
 const CTA = 'Quero a análise da minha operação';
 const H1 = 'Seu time cresceu, os custos subiram e o lucro não acompanhou.';
-const SUB = 'Em 45 minutos, descubra onde a sua empresa está perdendo dinheiro com um time que depende de você para tudo.';
-const DESC = 'Em 45 minutos, descubra onde a sua empresa está perdendo dinheiro com um time que depende de você para tudo.';
+const SUB = 'Em 45 minutos, você descobre onde a sua operação perde dinheiro e sai sabendo o que ajustar primeiro para reduzir o prejuízo.';
 
 const H2 = [
-    'Em 45 minutos, eu olho com você como o trabalho anda na sua empresa e onde ele trava: o que só sai se passar por você, o que cada pessoa faz de um jeito e o que o time não decide sem te chamar.',
+    'Em 45 minutos, eu olho com você como o trabalho é feito na sua empresa: o que depende de você para ser entregue, onde a operação perde dinheiro e o que ajustar primeiro.',
     'Veja se isto acontece na sua empresa',
-    'Por que contratar mais gente não aumenta o faturamento na mesma proporção',
+    'Por que contratar mais gente não aumenta o lucro na mesma proporção',
+    'Quanto custa você conferir, responder e decidir tudo pelo time?',
+    'Empresários que deixaram de conferir tudo',
     'O que você leva dos 45 minutos',
-    'Dois caminhos para o seu próximo ano',
+    'Se fizer sentido, eu te acompanho por 6 meses até a empresa funcionar sem depender de você',
     'Eu sou a Talita Issei.',
-    'Para quem é esta análise',
     'Quero a análise da minha operação',
     'Perguntas frequentes',
-    'Em 45 minutos, veja onde a sua empresa perde dinheiro hoje e o que resolver primeiro.',
+    'Antes de planejar o próximo trimestre, veja onde a sua empresa perde dinheiro hoje.',
 ];
 
 const SINAIS = [
@@ -31,6 +31,14 @@ const SINAIS = [
     'Quem entra demora meses para trabalhar sozinho, e quem treina é você.',
     'Quando você passa um dia fora, o trabalho para esperando você voltar.',
     'Você adia um cliente novo porque não sabe quem vai conseguir entregar.',
+];
+
+const FAQ = [
+    'Tem custo?',
+    'Preciso levar números ou relatórios?',
+    'Já tentei ferramenta, consultoria ou contratar um gerente e nada mudou. Serve para mim?',
+    'Estou sem tempo nenhum. Faz sentido agendar?',
+    'Vou receber uma proposta no final?',
 ];
 
 // textContent, não innerText: o eyebrow e outros rótulos aplicam text-transform.
@@ -60,7 +68,7 @@ async function preencher(page) {
     await page.fill('#f-whats', '11987654321');
     await page.fill('#f-email', 'Maria@Exemplo.com');
     await page.locator('input[name=faturamento_mensal][value="R$ 100 mil a R$ 300 mil/mês"]').check({ force: true });
-    await page.locator('input[name=tamanho_equipe][value="5 a 15 colaboradores"]').check({ force: true });
+    await page.locator('input[name=tamanho_equipe][value="5 a 10 colaboradores"]').check({ force: true });
     await page.fill('#f-desafio', 'As entregas voltam para ajuste.');
 }
 
@@ -87,20 +95,21 @@ test.describe('analise', () => {
         expect(px).toBeLessThanOrEqual(48);
     });
 
-    test('os h2 seguem a ordem da spec', async ({ page }) => {
+    test('os h2 seguem a ordem do layout', async ({ page }) => {
         await page.goto('/analise');
         const h2 = await page.locator('main h2').evaluateAll((els) => els.map((e) => e.textContent.replace(/\s+/g, ' ').trim()));
         expect(h2).toEqual(H2);
     });
 
-    test('hero e fechamento trazem o texto literal da spec', async ({ page }) => {
+    test('hero, faixa de logos e fechamento trazem o texto literal do layout', async ({ page }) => {
         await page.goto('/analise');
-        expect(await texto(page, '.hero .eyebrow')).toBe('Para empresários com equipe');
+        expect(await texto(page, '.hero .eyebrow')).toBe('Para empresários que vendem serviços e já têm equipe');
         expect(await texto(page, '.hero .lead')).toBe(SUB);
         expect(await texto(page, '.hero-nota')).toBe('Você responde 6 perguntas em 2 minutos.');
-        await expect(page.locator('.selos')).toHaveCount(0);
-        expect(await texto(page, '.faixa')).toBe('Operação ✦ Equipe ✦ Faturamento');
-        expect(await texto(page, '.agora .micro')).toBe('45 minutos · 1:1 com a Talita · Sem custo para empresas aprovadas');
+        expect(await texto(page, '.logos-rotulo')).toBe('Trajetória construída em multinacionais e grandes clientes');
+        expect(await page.locator('.logos-lista img').evaluateAll((els) => els.map((e) => e.alt))).toEqual(['KPMG', 'Randstad', 'Itaú', 'Accenture', 'Vivo']);
+        expect(await texto(page, '.final .micro')).toBe('45 minutos · 1:1 com a Talita · Sem custo para empresas aprovadas');
+        expect(await texto(page, 'footer')).toContain('Boutique Empresarial © 2026');
     });
 
     test('os oito sinais são caixas de marcar e o contador acompanha', async ({ page }) => {
@@ -117,69 +126,73 @@ test.describe('analise', () => {
         await expect(page.locator('#sinais-n')).toHaveText('1');
     });
 
+    test('calculadora: 12 h a R$ 250 dá R$ 12.990 por mês e acompanha os botões', async ({ page }) => {
+        await page.goto('/analise');
+        await expect(page.locator('#calc-mes')).toHaveText('R$ 12.990');
+        await expect(page.locator('#calc-ano')).toHaveText('R$ 155.880');
+        await page.getByRole('button', { name: 'Mais 1 hora' }).click();
+        await expect(page.locator('#calc-h')).toHaveText('13 h');
+        await expect(page.locator('#calc-mes')).toHaveText('R$ 14.073'); // 13 × 250 × 4,33
+        await page.getByRole('button', { name: 'Menos R$ 50' }).click();
+        await expect(page.locator('#calc-v')).toHaveText('R$ 200');
+        await expect(page.locator('#calc-ano')).toHaveText('R$ 135.096'); // round(13 × 200 × 4,33) × 12
+        await expect(page.locator('#calc a.btn')).toHaveText('Quero ver onde está o prejuízo');
+    });
+
     test('sem JavaScript a página continua legível', async ({ browser }) => {
         const ctx = await browser.newContext({ javaScriptEnabled: false });
         const page = await ctx.newPage();
         await page.goto('/analise');
         await expect(page.locator('.contador')).toContainText('0 de 8');
+        await expect(page.locator('#calc-mes')).toHaveText('R$ 12.990');
+        await expect(page.locator('.stepper button').first()).toBeHidden();
         await expect(page.locator('#form-aplicar')).toBeVisible();
-        await expect(page.locator('.aeo-faq details')).toHaveCount(7);
+        await expect(page.locator('.aeo-faq details')).toHaveCount(FAQ.length);
         await ctx.close();
     });
 
-    test('o ciclo do ponto cego e os quatro itens da análise', async ({ page }) => {
+    test('o ciclo, os quatro itens da análise e o antes e depois', async ({ page }) => {
         await page.goto('/analise');
         expect(await page.locator('.ciclo li').allTextContents()).toEqual([
             'Entra alguém novo', 'Aprende perguntando para você', 'Cada um faz do seu jeito', 'A entrega volta para você conferir',
         ]);
-        expect(await page.locator('.achado h3').allTextContents()).toEqual([
-            'O que hoje só anda se passar por você',
+        expect(await page.locator('.leva-lista h3').allTextContents()).toEqual([
+            'O que hoje depende de você',
+            'Onde a operação perde dinheiro',
             'O que fazer antes de contratar',
-            'Por que o time não segue o processo',
-            'O plano de 30 dias',
+            'O que ajustar primeiro',
         ]);
+        expect(await page.locator('.antes-depois th').allTextContents()).toEqual(['Hoje', 'Daqui a 6 meses']);
+        await expect(page.locator('.antes-depois tbody tr')).toHaveCount(3);
     });
 
-    test('os dois caminhos: três perdas e quatro ganhos, na ordem do resumo de 24/11', async ({ page }) => {
+    test('prova social: três prints com o segmento e texto alternativo', async ({ page }) => {
         await page.goto('/analise');
-        await expect(page.locator('.caminho:not(.dark) li')).toHaveCount(3);
-        expect(await page.locator('.caminho.dark li').allTextContents()).toEqual([
-            'Você acompanha o time pelos números da operação e para de conferir entrega por entrega.',
-            'Quem entra aprende pelo processo escrito e produz mais rápido.',
-            'Você passa uns dias fora sem levar a empresa no celular.',
-            'As horas que você paga ao time viram mais clientes atendidos, e sobra tempo para pensar o crescimento.',
+        expect(await page.locator('.prints figcaption').allTextContents()).toEqual([
+            'Segmento: Advocacia internacional', 'Segmento: Agência de marketing', 'Segmento: Lançamentos digitais',
         ]);
+        for (const alt of await page.locator('.prints img').evaluateAll((els) => els.map((e) => e.alt))) {
+            expect(alt.length).toBeGreaterThan(40);
+        }
     });
 
-    test('as fotos da Talita continuam as atuais', async ({ page }) => {
+    test('as imagens da página existem', async ({ page, request }) => {
         await page.goto('/analise');
         const srcs = await page.locator('main img').evaluateAll((els) => els.map((e) => e.getAttribute('src')));
-        expect(srcs).toEqual(['/fotos/talita-issei.webp', '/fotos/talita-issei.webp']);
+        expect(srcs).toHaveLength(10); // hero, 5 logos, 3 prints, Talita
+        for (const src of srcs) expect((await request.get(src)).status(), src).toBe(200);
     });
 
-    test('regras de texto: sem "dono", sem preço, sem "Diagnóstico Gratuito", sem resultados', async ({ page }) => {
+    test('regras de texto: sem "dono", sem "Diagnóstico Gratuito"', async ({ page }) => {
         await page.goto('/analise');
         const corpo = await page.evaluate(() => {
             const c = document.body.cloneNode(true);
             c.querySelectorAll('script, noscript').forEach((s) => s.remove());
             return c.textContent;
         });
-        expect(corpo, '"dono" na home').not.toMatch(/\bdon[oa]s?\b/i);
-        expect(corpo, '"Diagnóstico Gratuito" na home').not.toMatch(/diagn[oó]stico gratuito/i);
-        // "não garante o agendamento" do texto legal é a exceção literal da spec.
-        const limpo = corpo.replace('não garante o agendamento', '');
-        for (const termo of ['Resultados', 'depoimento', 'Empresas com quem', 'garante', 'elimina', 'assegura']) {
-            expect(limpo, `"${termo}" na home`).not.toContain(termo);
-        }
-        // Valor em reais só nas faixas de faturamento do formulário (spec §3).
-        const foraDoForm = await page.evaluate(() => {
-            const c = document.body.cloneNode(true);
-            c.querySelectorAll('#form-aplicar, script, noscript').forEach((s) => s.remove());
-            return c.textContent;
-        });
-        expect(foraDoForm, 'preço fora do formulário').not.toContain('R$');
-        // A calculadora saiu.
-        await expect(page.locator('#calc')).toHaveCount(0);
+        expect(corpo, '"dono" na página').not.toMatch(/\bdon[oa]s?\b/i);
+        expect(corpo, '"Diagnóstico Gratuito" na página').not.toMatch(/diagn[oó]stico gratuito/i);
+        for (const termo of ['garante', 'elimina', 'assegura']) expect(corpo, `"${termo}" na página`).not.toContain(termo);
     });
 
     // Regra de 24/11: em nenhum texto, atributo ou metadado servido.
@@ -191,7 +204,7 @@ test.describe('analise', () => {
     test('metadados e imagem de prévia próprios de /analise', async ({ page, request }) => {
         await page.goto('/analise');
         for (const sel of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
-            await expect(page.locator(sel)).toHaveAttribute('content', DESC);
+            await expect(page.locator(sel)).toHaveAttribute('content', SUB);
         }
         for (const sel of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
             await expect(page.locator(sel)).toHaveAttribute('content', 'https://boutiqueempresarial.com.br/og-analise.jpg');
@@ -199,45 +212,47 @@ test.describe('analise', () => {
         expect((await request.get('/og-analise.jpg')).status()).toBe(200);
     });
 
-    test('textos de 24/11: quadro, contador, ponto cego, cartões, formulário e FAQ', async ({ page }) => {
+    test('textos de 16/12: quadro, contador, ciclo, bio, para quem, aplicação e FAQ', async ({ page }) => {
         await page.goto('/analise');
         expect(await page.locator('.dados dd').allTextContents()).toEqual(['45', '1:1', 'Sem custo']);
         expect(await page.locator('.dados dt').allTextContents()).toEqual(['minutos', 'com a Talita Issei', 'para empresas aprovadas']);
         const corpo = await texto(page, 'main');
         for (const t of [
-            'Você sai com um plano de ação de 30 dias e as prioridades da sua próxima semana.',
+            'Você sai com as 3 prioridades, em ordem, para reduzir o prejuízo já na próxima semana.',
             'Toque nas frases ao lado. Cada frase marcada é um lugar onde você paga o time e ainda faz parte do trabalho junto.',
-            'Cada pessoa nova aumenta a folha no primeiro dia. Só que o jeito certo de fazer o trabalho continua na sua cabeça. Então ela aprende perguntando para você, e cada entrega dela também passa pela sua mão.',
-            'E o ciclo recomeça na próxima contratação.',
-            'Quando o jeito certo está escrito e o time sabe o que pode decidir sozinho, cada pessoa contratada passa a produzir, e você deixa de ser o ponto por onde tudo passa.',
-            'É isso que eu mapeio com você na Análise de Operação e Equipe.',
-            'As aprovações, conferências e decisões que seguram a entrega e ocupam a sua semana.',
-            'Se a próxima contratação vai aumentar o que a empresa entrega ou só a folha, e o que precisa estar definido antes de alguém entrar.',
-            'Os pontos que mais pesam na sua operação, em ordem, e o que fazer primeiro na próxima semana.',
-            'Para atender mais clientes, você contrata mais, e o lucro fica no mesmo lugar.',
-            'Se você tem 3 ou mais pessoas na equipe, sente que tudo passa pela sua mão e quer crescer sem contratar no mesmo ritmo.',
-            'São 6 perguntas e leva 2 minutos.',
-            'A análise acontece por vídeo, em 45 minutos.',
-            'Na Análise de Operação e Equipe, em 45 minutos, eu olho com você onde a operação e o time travam a sua empresa hoje. Você sai com um plano de ação de 30 dias.',
-            'Não, para empresas aprovadas. A análise é feita por mim, individualmente, por isso passa por aplicação.',
-            'Não. Eu faço as perguntas e você responde com o que sabe da sua semana.',
-            'Pela entrega que mais passa pela sua mão.',
+            'E isso se repete a cada contratação.',
+            'Quando o jeito certo está escrito e o time sabe o que pode decidir sozinho, cada pessoa contratada passa a produzir, e você deixa de conferir tudo.',
+            'É isso que eu identifico com você na Análise de Operação e Equipe.',
+            'R$ 155.880 por ano, sem contar o retrabalho do time.',
+            'A decisão de seguir é sua. O acompanhamento é pensado para empresas que faturam a partir de R$ 30 mil por mês.',
+            'Consultora de processos, indicadores e liderança',
+            'Você é empresário ou sócio de uma empresa de serviço com 5 ou mais pessoas, fatura a partir de R$ 30 mil por mês, precisa conferir quase tudo o que o time faz e quer crescer sem contratar no mesmo ritmo.',
+            'Se a sua empresa for aprovada, você já agenda a análise na tela seguinte.',
+            'Faço 3 análises por semana, porque cada uma é conduzida por mim.',
+            'Esta é uma aplicação. Seus dados são usados só para avaliá-la, conforme a Política de Privacidade.',
+            'Serve. Eu olho o que já foi feito: quem montou o processo, onde ele ficou e se alguém acompanhou até o time usar. É aí que costuma estar o motivo de não ter funcionado.',
+            'São 45 minutos. Se a maior parte da sua semana vai para conferir e responder o time, é desse tempo que a análise trata.',
         ]) expect(corpo).toContain(t);
-        await expect(page.locator('#f-desafio')).toHaveAttribute('placeholder', 'Ex.: aprovar entrega, responder cliente, fazer orçamento.');
-        await expect(page.locator('label[for="f-desafio"]')).toHaveText('O que hoje só anda se passar por você?');
-        for (const antigo of ['Isso acontece com times bons', 'uma ferramenta nova, a IA', 'deixe aberta a ferramenta', 'Quanto custa?']) expect(corpo).not.toContain(antigo);
+        expect(await page.locator('.aeo-faq summary').allTextContents()).toEqual(FAQ);
+        await expect(page.locator('label[for="f-desafio"]')).toHaveText('Qual é hoje o seu principal desafio com o time?');
+        await expect(page.locator('#f-enviar')).toHaveText('Enviar e agendar a análise');
+        // Saíram com a versão de 16/12.
+        for (const antigo of ['Dois caminhos', 'plano de ação de 30 dias', 'Para quem é esta análise', 'Por que agora', 'O meu time não segue processo nenhum']) {
+            expect(corpo).not.toContain(antigo);
+        }
+        await expect(page.locator('.aeo-tldr')).toHaveCount(0);
     });
 
-    test('quadro e ponto cego: lado a lado no desktop, empilhados a 390 px', async ({ page }) => {
+    test('quadro e ciclo: lado a lado no desktop, empilhados a 390 px', async ({ page }) => {
         const caixas = (sel) => page.locator(sel).evaluateAll((els) => els.map((e) => { const b = e.getBoundingClientRect(); return { x: Math.round(b.x), y: Math.round(b.y) }; }));
         await page.setViewportSize({ width: 1280, height: 900 });
         await page.goto('/analise');
-        for (const sel of ['.dados > div', '.ponto-grid > div']) {
+        for (const sel of ['.dados > div', '.ponto-grid > div', '.prints figure']) {
             const c = await caixas(sel);
             expect(new Set(c.map((b) => b.x)).size, `${sel} no desktop`).toBe(c.length);
         }
         await page.setViewportSize({ width: 390, height: 844 });
-        for (const sel of ['.dados > div', '.ponto-grid > div']) {
+        for (const sel of ['.dados > div', '.ponto-grid > div', '.prints figure']) {
             const c = await caixas(sel);
             expect(new Set(c.map((b) => b.x)).size, `${sel} a 390 px`).toBe(1);
             expect(c.every((b, i) => i === 0 || b.y > c[i - 1].y)).toBe(true);
@@ -246,13 +261,13 @@ test.describe('analise', () => {
 
     test('todo CTA leva a #aplicar', async ({ page }) => {
         await page.goto('/analise');
-        // Seis CTAs: hero, ponto cego, cartão escuro da análise, "dois caminhos", "por que agora" e a barra
+        // Seis CTAs: hero, "por que isso acontece", calculadora, "o que você leva", fechamento e a barra
         // fixa do mobile. Contar antes impede que a suíte passe caso um deles suma.
         const ctas = page.locator('a.btn');
         await expect(ctas).toHaveCount(6);
         for (const cta of await ctas.evaluateAll((els) => els.map((e) => ({ href: e.getAttribute('href'), texto: e.textContent.trim() })))) {
             expect(cta.href, `CTA "${cta.texto}" com destino divergente`).toBe('#aplicar');
-            expect(cta.texto, 'rótulo de CTA divergente').toBe(CTA);
+            expect([CTA, 'Quero ver onde está o prejuízo'], 'rótulo de CTA divergente').toContain(cta.texto);
         }
         await expect(page.locator('.apply-link')).toHaveAttribute('href', '#aplicar');
         await expect(page.locator('.apply-link')).toHaveText('Quero a análise');
@@ -269,7 +284,7 @@ test.describe('analise', () => {
         for (const id of ['nome_completo', 'whatsapp', 'email', 'faturamento_mensal', 'tamanho_equipe', 'desafio']) {
             await expect(page.locator(`#err-${id}`), `sem erro em ${id}`).toBeVisible();
         }
-        await expect(page.locator('#err-desafio')).toHaveText('Conte o que hoje só anda se passar por você.');
+        await expect(page.locator('#err-desafio')).toHaveText('Conte qual é hoje o seu principal desafio com o time.');
         await expect(page.locator('#f-nome')).toHaveAttribute('aria-invalid', 'true');
         await expect(page.locator('#f-nome')).toBeFocused();
         expect(dialogo, 'alerta do navegador').toBe(false);
@@ -278,6 +293,14 @@ test.describe('analise', () => {
         // Corrigir apaga o erro daquele campo.
         await page.fill('#f-nome', 'Maria');
         await expect(page.locator('#err-nome_completo')).toBeHidden();
+    });
+
+    test('formulário: as faixas são botões clicáveis e acessíveis pelo nome', async ({ page }) => {
+        await page.goto('/analise');
+        await page.getByRole('radio', { name: '11 a 20' }).check();
+        await expect(page.locator('input[name=tamanho_equipe][value="11 a 20 colaboradores"]')).toBeChecked();
+        await page.locator('.opcao', { hasText: 'R$ 30 a 100 mil' }).click();
+        await expect(page.locator('input[name=faturamento_mensal][value="R$ 30 mil a R$ 100 mil/mês"]')).toBeChecked();
     });
 
     test('formulário: envia os 6 campos com UTM para o Apps Script e leva à obrigada', async ({ page }) => {
@@ -291,9 +314,9 @@ test.describe('analise', () => {
         expect(d.nome_completo).toBe('Maria Teste');
         expect(d.whatsapp).toBe('(11) 98765-4321');
         expect(d.email).toBe('maria@exemplo.com');
-        // Mesmos valores gravados pelo formulario.html (comparáveis com os antigos).
+        // Faturamento: mesmos valores gravados pelo formulario.html (comparáveis com os antigos).
         expect(d.faturamento_mensal).toBe('R$ 100 mil a R$ 300 mil/mês');
-        expect(d.tamanho_equipe).toBe('5 a 15 colaboradores');
+        expect(d.tamanho_equipe).toBe('5 a 10 colaboradores');
         expect(d.maior_problema_gestao).toBe('Outro');
         expect(d.maior_problema_gestao_outro).toBe('As entregas voltam para ajuste.');
         expect(d.utm_source).toBe('meta');
@@ -336,7 +359,7 @@ test.describe('analise', () => {
         expect(rodape.y + rodape.height, 'rodapé coberto pela barra fixa').toBeLessThanOrEqual(barra.y + 1);
     });
 
-    test('página de entrada: noindex, fora do sitemap e sem disputar a home', async ({ page, request }) => {
+    test('página de entrada: noindex, fora do sitemap e sem disputar a home', async ({ page }) => {
         await page.goto('/analise');
         await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
         await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
